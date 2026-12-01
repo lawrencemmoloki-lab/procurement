@@ -5,6 +5,14 @@ app_description = "Buy & Sell All-In-One"
 app_email = "lawmmoloki@gmail.com"
 app_license = "mit"
 
+
+
+
+fixtures = [
+    {"dt": "Category Code"},
+    {"dt": "Role", "filters": [["name", "in", ["Procurement Officer", "Bidder"]]]},
+]
+
 # Apps
 # ------------------
 

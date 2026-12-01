@@ -1,0 +1,111 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "orgaization",
+ "creation": "2026-12-01 08:01:58.841133",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "organization",
+  "mode",
+  "min_bidding_period_days",
+  "min_evaluators",
+  "cooling_off_days",
+  "sealed_bids_required",
+  "oversight_review_required",
+  "registration_required",
+  "preference_enabled"
+ ],
+ "fields": [
+  {
+   "fieldname": "organization",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "organization",
+   "options": "Organization",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mode",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "mode",
+   "options": "Public (act-aligned)\nPrivate (simple)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "min_bidding_period_days",
+   "fieldtype": "Int",
+   "label": "min_bidding_period_days",
+   "non_negative": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "min_evaluators",
+   "fieldtype": "Int",
+   "label": "min_evaluators",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "cooling_off_days",
+   "fieldtype": "Int",
+   "label": "cooling_off_days",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "sealed_bids_required",
+   "fieldtype": "Check",
+   "label": "sealed_bids_required"
+  },
+  {
+   "default": "0",
+   "fieldname": "oversight_review_required",
+   "fieldtype": "Check",
+   "label": "oversight_review_required"
+  },
+  {
+   "default": "0",
+   "fieldname": "registration_required",
+   "fieldtype": "Check",
+   "label": "registration_required"
+  },
+  {
+   "default": "0",
+   "fieldname": "preference_enabled",
+   "fieldtype": "Check",
+   "label": "preference_enabled"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-01 08:08:50.821459",
+ "modified_by": "Administrator",
+ "module": "Procurement Masters",
+ "name": "Procurement Policy",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
