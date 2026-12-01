@@ -21,7 +21,7 @@
    "fieldname": "organization_name",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "organization_name",
+   "label": "Organization Name",
    "reqd": 1,
    "unique": 1
   },
@@ -29,7 +29,7 @@
    "fieldname": "organization_type",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "organization_type",
+   "label": "Organization Type",
    "options": "Government or public body\nPrivate company\nOther",
    "reqd": 1
   },
@@ -37,44 +37,43 @@
    "default": "Pending approval",
    "fieldname": "status",
    "fieldtype": "Select",
-   "label": "status",
-   "options": "Pending approval\nApproved\nSuspended",
-   "read_only": 1
+   "label": "Status",
+   "options": "Pending approval\nApproved\nSuspended"
   },
   {
    "fieldname": "registration_number",
    "fieldtype": "Data",
-   "label": "registration_number"
+   "label": "Registration Number"
   },
   {
    "fieldname": "email",
    "fieldtype": "Data",
-   "label": "email",
+   "label": "Email",
    "options": "Email"
   },
   {
    "fieldname": "phone",
    "fieldtype": "Data",
-   "label": "phone",
+   "label": "Phone",
    "options": "Phone"
   },
   {
    "fieldname": "website",
    "fieldtype": "Data",
-   "label": "website",
+   "label": "Website",
    "options": "URL"
   },
   {
    "fieldname": "address",
    "fieldtype": "Small Text",
-   "label": "address"
+   "label": "Address"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-01 08:01:33.129157",
+ "modified": "2026-12-01 10:43:56.021073",
  "modified_by": "Administrator",
  "module": "Procurement Masters",
  "name": "Organization",
@@ -99,5 +98,6 @@
  "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],
+ "title_field": "organization_name",
  "track_changes": 1
 }

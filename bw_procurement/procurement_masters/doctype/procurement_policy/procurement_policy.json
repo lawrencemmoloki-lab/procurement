@@ -22,7 +22,7 @@
    "fieldname": "organization",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "organization",
+   "label": "Organization",
    "options": "Organization",
    "reqd": 1
   },
@@ -30,59 +30,59 @@
    "fieldname": "mode",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "mode",
+   "label": "Mode",
    "options": "Public (act-aligned)\nPrivate (simple)",
    "reqd": 1
   },
   {
    "fieldname": "min_bidding_period_days",
    "fieldtype": "Int",
-   "label": "min_bidding_period_days",
+   "label": "Min Bidding Period Days",
    "non_negative": 1
   },
   {
    "default": "1",
    "fieldname": "min_evaluators",
    "fieldtype": "Int",
-   "label": "min_evaluators",
+   "label": "Min Evaluators",
    "non_negative": 1
   },
   {
    "fieldname": "cooling_off_days",
    "fieldtype": "Int",
-   "label": "cooling_off_days",
+   "label": "Cooling Off Days",
    "non_negative": 1
   },
   {
    "default": "0",
    "fieldname": "sealed_bids_required",
    "fieldtype": "Check",
-   "label": "sealed_bids_required"
+   "label": "Sealed Bids Required"
   },
   {
    "default": "0",
    "fieldname": "oversight_review_required",
    "fieldtype": "Check",
-   "label": "oversight_review_required"
+   "label": "Oversight Review Required"
   },
   {
    "default": "0",
    "fieldname": "registration_required",
    "fieldtype": "Check",
-   "label": "registration_required"
+   "label": "Registration Required"
   },
   {
    "default": "0",
    "fieldname": "preference_enabled",
    "fieldtype": "Check",
-   "label": "preference_enabled"
+   "label": "Reference Enabled"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-01 08:08:50.821459",
+ "modified": "2026-12-01 09:54:35.619161",
  "modified_by": "Administrator",
  "module": "Procurement Masters",
  "name": "Procurement Policy",

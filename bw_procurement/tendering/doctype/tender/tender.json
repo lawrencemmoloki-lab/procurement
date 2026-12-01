@@ -1,0 +1,150 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "TND-.YYYY.-.#####",
+ "creation": "2026-12-01 09:32:34.036537",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "organization",
+  "procurement_class",
+  "method",
+  "visibility",
+  "description",
+  "closing_datetime",
+  "bid_validity_days",
+  "currency",
+  "status",
+  "published_on",
+  "categories",
+  "invited_bidders"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "organization",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Organization",
+   "options": "Organization",
+   "reqd": 1
+  },
+  {
+   "default": "Supplies",
+   "fieldname": "procurement_class",
+   "fieldtype": "Select",
+   "label": "Procurement Class",
+   "options": "Services\nSupplies\nConsultants"
+  },
+  {
+   "fieldname": "method",
+   "fieldtype": "Select",
+   "label": "Method",
+   "options": "Open domestic bidding\nRequest for quotations",
+   "reqd": 1
+  },
+  {
+   "fieldname": "visibility",
+   "fieldtype": "Select",
+   "label": "Visibility",
+   "options": "Public\nInvite only",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "closing_datetime",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Closing Datetime",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bid_validity_days",
+   "fieldtype": "Int",
+   "label": "Bid Validity Days",
+   "non_negative": 1
+  },
+  {
+   "default": "BWP",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nPublished\nClosed\nAwarded\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "published_on",
+   "fieldtype": "Datetime",
+   "label": "Published On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "categories",
+   "fieldtype": "Table",
+   "label": "Categories",
+   "options": "Tender Category",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.visibility==\"Invite only\"",
+   "fieldname": "invited_bidders",
+   "fieldtype": "Table",
+   "label": " Invited Bidders",
+   "options": "Tender Invitee"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-01 09:50:26.454836",
+ "modified_by": "Administrator",
+ "module": "Tendering",
+ "name": "Tender",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

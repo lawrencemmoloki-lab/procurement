@@ -22,34 +22,34 @@
    "fieldname": "company_name",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "company_name",
+   "label": "Company Name",
    "reqd": 1
   },
   {
    "fieldname": "registration_number",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "registration_number",
+   "label": "Registration Number",
    "reqd": 1,
    "unique": 1
   },
   {
    "fieldname": "ppra_registartion_number",
    "fieldtype": "Data",
-   "label": "ppra_registartion_number"
+   "label": "PPRA Registartion Number"
   },
   {
    "fieldname": "ppra_expiry_date",
    "fieldtype": "Date",
    "in_list_view": 1,
-   "label": "ppra_expiry_date",
+   "label": "PPRA Expiry Date",
    "mandatory_depends_on": "eval:doc.ppra_registration_number",
    "reqd": 1
   },
   {
    "fieldname": "citizenship_category",
    "fieldtype": "Select",
-   "label": "citizenship_category",
+   "label": "Citizenship Category",
    "options": "100% Citizen\nMajority Citizen\nMinority Citizen\n100% Foreign",
    "reqd": 1
   },
@@ -57,25 +57,25 @@
    "default": "0",
    "fieldname": "youth_owned",
    "fieldtype": "Check",
-   "label": "youth_owned"
+   "label": "Youth Owned"
   },
   {
    "default": "Pending",
    "fieldname": "status",
    "fieldtype": "Select",
-   "label": "status",
+   "label": "Status",
    "options": "Pending\nVerified\nSuspended"
   },
   {
    "fieldname": "categories",
    "fieldtype": "Table",
-   "label": "categories",
+   "label": "Categories",
    "options": "Bidder Category"
   },
   {
    "fieldname": "users",
    "fieldtype": "Table",
-   "label": "users",
+   "label": "Users",
    "options": "Bidder User"
   }
  ],
@@ -83,10 +83,10 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-01 08:21:01.585078",
+ "modified": "2026-12-01 09:52:43.799226",
  "modified_by": "Administrator",
  "module": "Procurement Masters",
- "name": "Bidder  Profile",
+ "name": "Bidder Profile",
  "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [

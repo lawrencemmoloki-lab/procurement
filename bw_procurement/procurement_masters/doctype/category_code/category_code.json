@@ -19,7 +19,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "procurement_class",
+   "label": "Procurement Class",
    "options": "Services\nSupplies\nConsultants",
    "reqd": 1
   },
@@ -27,35 +27,35 @@
    "fieldname": "code",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "code",
+   "label": "Code",
    "reqd": 1
   },
   {
    "fieldname": "sub_code",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "sub_code",
+   "label": "Sub Code",
    "reqd": 1
   },
   {
    "fieldname": "description",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "description",
+   "label": "Description",
    "reqd": 1
   },
   {
    "default": "0",
    "fieldname": "citizen_only",
    "fieldtype": "Check",
-   "label": "citizen_only"
+   "label": "Citizen Only"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-01 07:55:30.663603",
+ "modified": "2026-12-01 09:56:20.360995",
  "modified_by": "Administrator",
  "module": "Procurement Masters",
  "name": "Category Code",

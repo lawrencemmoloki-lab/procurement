@@ -14,7 +14,7 @@
    "fieldname": "user",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "user ",
+   "label": "User ",
    "options": "User",
    "reqd": 1
   }
@@ -24,7 +24,7 @@
  "istable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-01 08:11:41.820246",
+ "modified": "2026-12-01 09:50:57.033180",
  "modified_by": "Administrator",
  "module": "Procurement Masters",
  "name": "Bidder User",
