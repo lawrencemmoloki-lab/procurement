@@ -15,7 +15,9 @@
   "sealed_bids_required",
   "oversight_review_required",
   "registration_required",
-  "preference_enabled"
+  "preference_enabled",
+  "min_opening_witness",
+  "min_opening_witnesses"
  ],
  "fields": [
   {
@@ -76,13 +78,25 @@
    "fieldname": "preference_enabled",
    "fieldtype": "Check",
    "label": "Reference Enabled"
+  },
+  {
+   "fieldname": "min_opening_witness",
+   "fieldtype": "Int",
+   "label": "Min Opening Witness",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "min_opening_witnesses",
+   "fieldtype": "Int",
+   "label": "Min Opening Witnesses",
+   "non_negative": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-01 09:54:35.619161",
+ "modified": "2026-12-03 14:43:57.766368",
  "modified_by": "Administrator",
  "module": "Procurement Masters",
  "name": "Procurement Policy",

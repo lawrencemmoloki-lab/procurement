@@ -1,0 +1,15 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div class="container my-5">
+    <h1>{{ tender.title }}</h1>
+    <p class="text-muted">Organization: {{ tender.organization }} | Closing: {{ tender.closing_datetime }}</p>
+    <hr>
+    <div>{{ tender.description | safe }}</div>
+    <hr>
+    {% if is_guest %}
+        <a href="/login?redirect-to=/tender?name={{ tender.name }}" class="btn btn-primary">Log in to bid</a>
+    {% elif can_bid %}
+        <a href="/submit-bid?tender={{ tender.name }}" class="btn btn-success">Submit bid</a>
+    {% endif %}
+</div>
+{% endblock %}

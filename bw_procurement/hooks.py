@@ -13,6 +13,18 @@ fixtures = [
     {"dt": "Role", "filters": [["name", "in", ["Procurement Officer", "Bidder"]]]},
 ]
 
+
+permission_query_conditions = {"Bid": "bw_procurement.permissions.bid_query_conditions"}
+has_permission = {"Bid": "bw_procurement.permissions.bid_has_permission"}
+
+
+scheduler_events = {
+    "hourly": [
+        "bw_procurement.tasks.close_expired_tenders"
+    ]
+}
+
+
 # Apps
 # ------------------
 
