@@ -1,0 +1,90 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "ES-.#####",
+ "creation": "2026-12-03 17:55:34.581575",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tender_evaluation",
+  "bid",
+  "evaluator",
+  "result",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "tender_evaluation",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Tender Evaluation",
+   "options": "Tender Evaluation",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bid",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Bid",
+   "options": "Bid",
+   "reqd": 1
+  },
+  {
+   "fieldname": "evaluator",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Evaluator",
+   "options": "User",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Result",
+   "options": "Compliant\nNon-compliant",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.result==\"Non-compliant\"\n",
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks",
+   "reqd": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-03 18:02:13.701550",
+ "modified_by": "Administrator",
+ "module": "Tendering",
+ "name": "Evaluation Sheet",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "if_owner": 1,
+   "read": 1,
+   "role": "Evaluator",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Procurement Officer"
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

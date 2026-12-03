@@ -10,7 +10,7 @@ app_license = "mit"
 
 fixtures = [
     {"dt": "Category Code"},
-    {"dt": "Role", "filters": [["name", "in", ["Procurement Officer", "Bidder"]]]},
+    {"dt": "Role", "filters": [["name", "in", ["Procurement Officer", "Bidder", "Evaluator", "Accounting Officer"]]]},
 ]
 
 

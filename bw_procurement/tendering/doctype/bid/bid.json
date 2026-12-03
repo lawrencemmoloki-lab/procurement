@@ -87,7 +87,7 @@
    "in_list_view": 1,
    "label": "Status",
    "no_copy": 1,
-   "options": "Submitted\nWithdrawn\nOpened\nRejected",
+   "options": "Submitted\nWithdrawn\nOpened\nRejected\nAwarded\nUnsuccessful",
    "read_only": 1
   },
   {
@@ -107,7 +107,7 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-03 14:43:58.379885",
+ "modified": "2026-12-03 17:37:02.147927",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Bid",
