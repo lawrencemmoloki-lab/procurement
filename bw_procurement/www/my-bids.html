@@ -1,0 +1,37 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div class="container my-5">
+    <h2>My Bids</h2>
+    <table class="table table-bordered mt-3">
+        <thead>
+            <tr>
+                <th>Tender</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th>Cooling-Off Ends</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for b in bids %}
+            <tr>
+                <td><a href="/tender?name={{ b.tender }}">{{ b.tender_title }}</a></td>
+                <td>{{ b.currency }} {{ b.bid_amount }}</td>
+                <td>{{ b.status }}</td>
+                <td>{{ b.submitted_on }}</td>
+                <td>{{ b.cooling_off_end or "-" }}</td>
+                <td>
+                    {% if b.in_cooling_off %}
+                        <a href="/debrief-request?tender={{ b.tender }}&bid={{ b.name }}" class="btn btn-sm btn-outline-primary">Request debrief</a>
+                        <a href="/lodge-complaint?tender={{ b.tender }}&bid={{ b.name }}" class="btn btn-sm btn-outline-danger">Lodge complaint</a>
+                    {% else %}-{% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6">No bids found.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
