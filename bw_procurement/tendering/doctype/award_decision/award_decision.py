@@ -43,12 +43,15 @@ class AwardDecision(Document):
         )
         if not recipients:
             return
-        # Strictly outcome only: never include bid amounts or other bidders' names
-        frappe.sendmail(
-            recipients=recipients,
-            subject=f"Tender Outcome: {tender_title}",
-            message=f"Dear Bidder,<br><br>Your submission for tender <b>{tender_title}</b> has the following outcome: <b>{outcome}</b>."
-        )
+        try:
+            frappe.sendmail(
+                recipients=recipients,
+                subject=f"Tender Outcome: {tender_title}",
+                message=f"Dear Bidder,<br><br>Your submission for tender <b>{tender_title}</b> has the following outcome: <b>{outcome}</b>."
+            )
+        except frappe.OutgoingEmailError:
+            frappe.log_error(f"Outgoing email not configured; skipped notification for {bidder_profile}")
+
 
     def before_cancel(self):
         frappe.throw("Award Decisions cannot be cancelled once submitted.")

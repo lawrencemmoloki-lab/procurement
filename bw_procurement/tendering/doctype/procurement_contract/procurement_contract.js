@@ -6,3 +6,13 @@
 
 // 	},
 // });
+frappe.ui.form.on("Procurement Contract", {
+    create_po(frm) {
+        frm.call("create_purchase_order").then((r) => {
+            if (r.message) {
+                frappe.msgprint(`Purchase Order ${r.message} created.`);
+                frm.reload_doc();
+            }
+        });
+    }
+});

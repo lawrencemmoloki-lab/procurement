@@ -23,7 +23,7 @@ class Complaint(Document):
         if not has_bid:
             frappe.throw("Only a bidder who participated in this tender can file a complaint.")
 
-        if frappe.db.exists("Contract", {"tender": self.tender}):
+        if frappe.db.exists("Procurement Contract", {"tender": self.tender}):
             frappe.throw("Complaints cannot be lodged once a Contract exists for this tender (s.104(6)).")
 
         award = frappe.db.get_value(

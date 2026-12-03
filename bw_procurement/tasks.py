@@ -21,7 +21,7 @@ def check_ready_for_contract():
         return
 
     for aw in awards:
-        if frappe.db.exists("Contract", {"tender": aw.tender}):
+        if frappe.db.exists("Procurement Contract", {"tender": aw.tender}):
             continue
         if frappe.db.exists("Complaint", {"tender": aw.tender, "status": ["in", ["Received", "Under Review"]]}):
             continue
