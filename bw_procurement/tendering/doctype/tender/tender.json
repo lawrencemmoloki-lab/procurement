@@ -91,7 +91,7 @@
    "in_list_view": 1,
    "label": "Status",
    "no_copy": 1,
-   "options": "Draft\nPublished\nClosed\nAwarded\nCancelled",
+   "options": "Draft\nPublished\nClosed\nAwarded\nCancelled\nUnder Complaint",
    "read_only": 1
   },
   {
@@ -120,7 +120,7 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-03 18:10:05.292853",
+ "modified": "2026-12-03 19:19:59.019431",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Tender",
