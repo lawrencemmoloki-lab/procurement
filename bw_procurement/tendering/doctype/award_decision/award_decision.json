@@ -1,0 +1,144 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "field:tender",
+ "creation": "2026-12-03 18:10:05.474482",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tender",
+  "evaluation_report",
+  "decision",
+  "bid",
+  "amount",
+  "reason",
+  "published_on",
+  "cooling_off_end",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "tender",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Tender",
+   "options": "Tender",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "evaluation_report",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Evaluation Report",
+   "options": "Evaluation Report",
+   "reqd": 1
+  },
+  {
+   "fieldname": "decision",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Decision",
+   "options": "Award\nCancel tender",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bid",
+   "fieldtype": "Link",
+   "label": "Winning Bid",
+   "mandatory_depends_on": "eval:doc.decision=='Award'",
+   "options": "Bid"
+  },
+  {
+   "fetch_from": "bid.bid_amount",
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Award Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "mandatory_depends_on": "eval:doc.decision=='Cancel tender'"
+  },
+  {
+   "fieldname": "published_on",
+   "fieldtype": "Datetime",
+   "label": "Published On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cooling_off_end",
+   "fieldtype": "Date",
+   "label": "Cooling Off End",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Award Decision",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-03 18:10:05.474482",
+ "modified_by": "Administrator",
+ "module": "Tendering",
+ "name": "Award Decision",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Procurement Officer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounting Officer",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -52,14 +52,14 @@
    "fieldname": "remarks",
    "fieldtype": "Small Text",
    "label": "Remarks",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.result==\"Non-compliant\""
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-03 18:02:13.701550",
+ "modified": "2026-12-03 18:22:06.223974",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Evaluation Sheet",
