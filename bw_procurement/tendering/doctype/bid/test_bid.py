@@ -132,12 +132,12 @@ class TestBid(IntegrationTestCase):
         # Officer cannot read before Bid Opening is submitted
         frappe.set_user(self.officer_user)
         self.assertFalse(frappe.has_permission("Bid", doc=bid, user=self.officer_user))
-        self.assertEqual(len(frappe.get_list("Bid")), 0)
+        self.assertEqual(len(frappe.get_list("Bid", filters={"tender": self.tender.name})), 0)
 
         # Bidder B cannot read Bidder A's bid
         frappe.set_user(self.bidder_b_user)
         self.assertFalse(frappe.has_permission("Bid", doc=bid, user=self.bidder_b_user))
-        self.assertEqual(len(frappe.get_list("Bid")), 0)
+        self.assertEqual(len(frappe.get_list("Bid", filters={"tender": self.tender.name})), 0)
 
     def test_opening_with_too_few_witnesses_fails(self):
         # Create policy requiring 3 witnesses and close the tender
@@ -153,7 +153,7 @@ class TestBid(IntegrationTestCase):
         opening = frappe.get_doc({
             "doctype": "Bid Opening",
             "tender": self.tender.name,
-            "witnesses": [{"witness_name": "Only One Witness", "designation": "Officer", "confirmed": 1}]
+            "witness": [{"witness_name": "Only One Witness", "designation": "Officer", "confirmed": 1}]
         })
         self.assertRaises(frappe.ValidationError, opening.insert)
 

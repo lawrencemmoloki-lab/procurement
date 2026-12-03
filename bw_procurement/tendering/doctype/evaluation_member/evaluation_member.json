@@ -8,7 +8,8 @@
  "field_order": [
   "user",
   "role",
-  "declarartion_signed"
+  "declarartion_signed",
+  "declaration_signed"
  ],
  "fields": [
   {
@@ -30,6 +31,13 @@
    "fieldname": "declarartion_signed",
    "fieldtype": "Check",
    "label": "Declarartion Signed"
+  },
+  {
+   "default": "0",
+   "fieldname": "declaration_signed",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Declaration Signed"
   }
  ],
  "grid_page_length": 50,
@@ -37,7 +45,7 @@
  "istable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-03 17:43:03.139747",
+ "modified": "2026-12-03 18:21:34.960154",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Evaluation Member",

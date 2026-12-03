@@ -11,7 +11,7 @@ class BidOpening(Document):
         policy_name = frappe.db.get_value("Procurement Policy", {"organization": tender.organization}, "name")
         min_witnesses = frappe.db.get_value("Procurement Policy", policy_name, "min_opening_witnesses") if policy_name else 0
         
-        if len(self.get("witnesses", [])) < (min_witnesses or 0):
+        if len(self.get("witness", [])) < (min_witnesses or 0):
             frappe.throw(f"At least {min_witnesses} witnesses are required by policy.")
 
     def before_submit(self):
