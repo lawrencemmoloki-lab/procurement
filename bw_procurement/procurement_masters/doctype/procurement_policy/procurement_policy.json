@@ -17,7 +17,8 @@
   "registration_required",
   "preference_enabled",
   "min_opening_witness",
-  "min_opening_witnesses"
+  "min_opening_witnesses",
+  "complaint_decision_days"
  ],
  "fields": [
   {
@@ -90,13 +91,20 @@
    "fieldtype": "Int",
    "label": "Min Opening Witnesses",
    "non_negative": 1
+  },
+  {
+   "default": "20",
+   "fieldname": "complaint_decision_days",
+   "fieldtype": "Int",
+   "label": "Complaint Decision Days",
+   "non_negative": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-03 14:43:57.766368",
+ "modified": "2026-12-03 19:19:58.607021",
  "modified_by": "Administrator",
  "module": "Procurement Masters",
  "name": "Procurement Policy",

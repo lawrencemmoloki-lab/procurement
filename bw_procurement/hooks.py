@@ -21,8 +21,13 @@ has_permission = {"Bid": "bw_procurement.permissions.bid_has_permission"}
 scheduler_events = {
     "hourly": [
         "bw_procurement.tasks.close_expired_tenders"
+    ],
+    "daily": [
+        "bw_procurement.tasks.check_ready_for_contract",
+        "bw_procurement.tasks.check_overdue_complaints"
     ]
 }
+
 
 
 # Apps
