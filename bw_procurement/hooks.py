@@ -10,8 +10,15 @@ app_license = "mit"
 
 fixtures = [
     {"dt": "Category Code"},
-    {"dt": "Role", "filters": [["name", "in", ["Procurement Officer", "Bidder", "Evaluator", "Accounting Officer"]]]},
+    {
+        "dt": "Role",
+        "filters": [["name", "in", ["Procurement Officer", "Bidder", "Evaluator", "Accounting Officer", "Finance Officer"]]],
+    },
+    {"dt": "Workflow"},
+    {"dt": "Workflow State"},
+    {"dt": "Workflow Action Master"},
 ]
+
 
 
 permission_query_conditions = {"Bid": "bw_procurement.permissions.bid_query_conditions"}
