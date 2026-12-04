@@ -1,7 +1,7 @@
 import frappe
 from frappe.model.document import Document
-from frappe.utils import now_datetime, get_datetime, date_diff
 from frappe.rate_limiter import rate_limit
+from frappe.utils import date_diff, get_datetime, get_url, now_datetime
 
 
 class Tender(Document):
@@ -58,3 +58,38 @@ class Tender(Document):
             plan_item = frappe.db.get_value("Procurement Requisition", self.requisition, "plan_item")
             if plan_item:
                 frappe.db.set_value("Plan Item", plan_item, "status", "Tendered")
+
+    def on_update(self):
+        for row in self.get("invited_bidders", []):
+            if not row.token:
+                token = frappe.generate_hash(length=24)
+                invited_on = now_datetime()
+                response = row.response or "Pending"
+                frappe.db.set_value(
+                    "Tender Invitee",
+                    row.name,
+                    {
+                        "token": token,
+                        "invited_on": invited_on,
+                        "response": response,
+                    },
+                )
+                row.token = token
+                row.invited_on = invited_on
+                row.response = response
+
+                users = frappe.get_all(
+                    "Bidder User",
+                    filters={"parent": row.bidder, "parenttype": "Bidder Profile"},
+                    pluck="user",
+                )
+                if users:
+                    url = get_url(f"/invitation?token={token}")
+                    try:
+                        frappe.sendmail(
+                            recipients=users,
+                            subject=f"Invitation to Bid: {self.title}",
+                            message=f"You have been invited to participate in tender <b>{self.title}</b>. Respond here: <a href='{url}'>{url}</a>",
+                        )
+                    except frappe.OutgoingEmailError:
+                        pass

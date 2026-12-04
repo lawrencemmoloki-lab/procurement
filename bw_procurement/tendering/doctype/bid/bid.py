@@ -1,7 +1,9 @@
 import frappe
 from frappe.model.document import Document
-from frappe.utils import now_datetime, getdate
+from frappe.utils import getdate, now_datetime
+
 from bw_procurement.utils import get_bidder_for_user
+
 
 class Bid(Document):
     def before_insert(self):
@@ -26,7 +28,6 @@ class Bid(Document):
             self.status = "Withdrawn"
             return
 
-
         # 3. Integrity declaration & Tender status
         if not self.integrity_declaration:
             frappe.throw("You must accept the integrity declaration.")
@@ -43,7 +44,11 @@ class Bid(Document):
         # 5. PPRA Registration check via Organization Policy
         policy_name = frappe.db.get_value("Procurement Policy", {"organization": tender.organization}, "name")
         if policy_name and frappe.db.get_value("Procurement Policy", policy_name, "registration_required"):
-            if not bidder.ppra_registration_number or not bidder.ppra_expiry_date or getdate(bidder.ppra_expiry_date) <= getdate():
+            if (
+                not bidder.ppra_registration_number
+                or not bidder.ppra_expiry_date
+                or getdate(bidder.ppra_expiry_date) <= getdate()
+            ):
                 frappe.throw("Valid, unexpired PPRA registration is required for this organization.")
 
         # 6. Category overlap check
@@ -52,22 +57,36 @@ class Bid(Document):
         if tender_cats and not tender_cats.intersection(bidder_cats):
             frappe.throw("Your registered categories do not match this tender.")
 
-        # 7. Invite-only check
+        # 7. Invite-only & acceptance check
         if tender.visibility == "Invite Only":
             invited = {row.bidder for row in tender.get("invited_bidders", [])}
             if self.bidder not in invited:
                 frappe.throw("This tender is invite-only.")
+
+            accepted = frappe.db.exists(
+                "Tender Invitee",
+                {
+                    "parent": self.tender,
+                    "bidder": self.bidder,
+                    "response": "Accepted",
+                },
+            )
+            if not accepted:
+                frappe.throw("You must accept the tender invitation before submitting a bid on an invite-only tender.")
 
         # 8. Validity days check (Reg 46)
         if tender.get("bid_validity_days") and (self.validity_days or 0) < tender.bid_validity_days:
             frappe.throw(f"Bid validity must be at least {tender.bid_validity_days} days.")
 
         # 9. Duplicate active bid check
-        duplicate = frappe.db.exists("Bid", {
-            "tender": self.tender,
-            "bidder": self.bidder,
-            "status": ["in", ["Submitted", "Opened"]],
-            "name": ["!=", self.name]
-        })
+        duplicate = frappe.db.exists(
+            "Bid",
+            {
+                "tender": self.tender,
+                "bidder": self.bidder,
+                "status": ["in", ["Submitted", "Opened"]],
+                "name": ["!=", self.name],
+            },
+        )
         if duplicate:
             frappe.throw("You already have an active bid on this tender.")
