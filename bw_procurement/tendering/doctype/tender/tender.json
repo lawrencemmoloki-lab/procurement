@@ -23,7 +23,8 @@
   "requisition",
   "method_justification",
   "reference_price",
-  "price_guide_ref"
+  "price_guide_ref",
+  "is_sensitive"
  ],
  "fields": [
   {
@@ -140,13 +141,19 @@
    "fieldname": "price_guide_ref",
    "fieldtype": "Data",
    "label": "Price Guide Ref"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_sensitive",
+   "fieldtype": "Check",
+   "label": "Is Sensitive"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-04 12:35:30.924885",
+ "modified": "2026-12-04 14:06:26.764786",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Tender",
