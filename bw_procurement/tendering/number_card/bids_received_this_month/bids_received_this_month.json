@@ -1,0 +1,23 @@
+{
+ "creation": "2026-12-04 15:37:04.057833",
+ "currency": "BWP",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Bid",
+ "filters_json": "[[\"Bid\",\"submitted_on\",\"Timespan\",\"this month\",false]]",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Bids Received This Month",
+ "modified": "2026-12-04 15:37:04.057833",
+ "modified_by": "Administrator",
+ "module": "Tendering",
+ "name": "Bids Received This Month",
+ "owner": "Administrator",
+ "report_function": "Sum",
+ "show_full_number": 0,
+ "show_percentage_stats": 1,
+ "stats_time_interval": "Daily",
+ "type": "Document Type"
+}

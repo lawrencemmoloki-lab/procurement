@@ -1,0 +1,23 @@
+{
+ "creation": "2026-12-04 15:37:04.145460",
+ "currency": "BWP",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Complaint",
+ "filters_json": "[[\"Complaint\",\"status\",\"in\",[\"Received\",\"Under Review\"],false]]",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Complaints Open",
+ "modified": "2026-12-04 15:37:04.145460",
+ "modified_by": "Administrator",
+ "module": "Tendering",
+ "name": "Complaints Open",
+ "owner": "Administrator",
+ "report_function": "Sum",
+ "show_full_number": 0,
+ "show_percentage_stats": 1,
+ "stats_time_interval": "Daily",
+ "type": "Document Type"
+}
