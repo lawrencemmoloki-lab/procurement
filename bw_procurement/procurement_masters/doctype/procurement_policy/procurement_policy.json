@@ -18,7 +18,12 @@
   "preference_enabled",
   "min_opening_witness",
   "min_opening_witnesses",
-  "complaint_decision_days"
+  "complaint_decision_days",
+  "require_requisition",
+  "require_funds_confirmation",
+  "price_tolerance_percent",
+  "method_rules",
+  "approval_limits"
  ],
  "fields": [
   {
@@ -98,13 +103,43 @@
    "fieldtype": "Int",
    "label": "Complaint Decision Days",
    "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "require_requisition",
+   "fieldtype": "Check",
+   "label": "Require Requisition"
+  },
+  {
+   "default": "0",
+   "fieldname": "require_funds_confirmation",
+   "fieldtype": "Check",
+   "label": "Require Funds Confirmation"
+  },
+  {
+   "default": "0",
+   "fieldname": "price_tolerance_percent",
+   "fieldtype": "Float",
+   "label": "Price Tolerance Percent"
+  },
+  {
+   "fieldname": "method_rules",
+   "fieldtype": "Table",
+   "label": "Method Rules",
+   "options": "Policy Method Rule"
+  },
+  {
+   "fieldname": "approval_limits",
+   "fieldtype": "Table",
+   "label": "Approval Limits",
+   "options": "Approval Limit"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-03 19:19:58.607021",
+ "modified": "2026-12-04 11:48:18.416159",
  "modified_by": "Administrator",
  "module": "Procurement Masters",
  "name": "Procurement Policy",
