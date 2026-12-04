@@ -17,7 +17,8 @@
   "categories",
   "users",
   "ppra_status",
-  "last_ppra_notice_days"
+  "last_ppra_notice_days",
+  "notify_new_tenders"
  ],
  "fields": [
   {
@@ -94,13 +95,19 @@
    "hidden": 1,
    "label": "Last PPRA Notice Days",
    "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "notify_new_tenders",
+   "fieldtype": "Check",
+   "label": "Notify New Tenders"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-04 14:06:27.499644",
+ "modified": "2026-12-04 19:18:13.421065",
  "modified_by": "Administrator",
  "module": "Procurement Masters",
  "name": "Bidder Profile",

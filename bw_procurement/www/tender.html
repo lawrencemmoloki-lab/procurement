@@ -1,15 +1,113 @@
 {% extends "templates/web.html" %}
+
 {% block page_content %}
 <div class="container my-5">
-    <h1>{{ tender.title }}</h1>
-    <p class="text-muted">Organization: {{ tender.organization }} | Closing: {{ tender.closing_datetime }}</p>
-    <hr>
-    <div>{{ tender.description | safe }}</div>
-    <hr>
-    {% if is_guest %}
-        <a href="/login?redirect-to=/tender?name={{ tender.name }}" class="btn btn-primary">Log in to bid</a>
-    {% elif can_bid %}
-        <a href="/submit-bid?tender={{ tender.name }}" class="btn btn-success">Submit bid</a>
+  <div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+      <span class="badge badge-primary mb-2">{{ tender.method }}</span>
+      <span class="badge badge-secondary mb-2">{{ tender.status }}</span>
+      <h1 class="h3 mb-1">{{ tender.title }}</h1>
+      <p class="text-muted mb-0">
+        <strong>Ref:</strong> {{ tender.name }} &middot;
+        <strong>Procuring Entity:</strong> {{ organization_name }}
+      </p>
+    </div>
+    {% if tender.status == "Published" %}
+    <a href="/submit-bid?tender={{ tender.name }}" class="btn btn-primary">Submit Bid</a>
     {% endif %}
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-4 mb-2">
+          <strong>Published On:</strong><br>
+          {{ frappe.format_value(tender.published_on, {"fieldtype": "Datetime"}) or "—" }}
+        </div>
+        <div class="col-md-4 mb-2">
+          <strong>Closing Date &amp; Time:</strong><br>
+          {{ frappe.format_value(tender.closing_datetime, {"fieldtype": "Datetime"}) }}
+        </div>
+        <div class="col-md-4 mb-2">
+          <strong>Bid Validity:</strong><br>
+          {{ tender.bid_validity_days or "—" }} days
+        </div>
+      </div>
+      {% if tender.description %}
+      <hr>
+      <div>{{ tender.description }}</div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if pre_bid_meeting_on or pre_bid_minutes %}
+  <div class="card mb-4">
+    <div class="card-header"><strong>Pre-Bid Meeting</strong></div>
+    <div class="card-body">
+      {% if pre_bid_meeting_on %}
+      <p><strong>Scheduled Date:</strong> {{ frappe.format_value(pre_bid_meeting_on, {"fieldtype": "Datetime"}) }}</p>
+      {% endif %}
+      {% if pre_bid_minutes %}
+      <div><strong>Minutes:</strong><br>{{ pre_bid_minutes }}</div>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if addenda %}
+  <div class="card mb-4">
+    <div class="card-header"><strong>Issued Addenda ({{ addenda|length }})</strong></div>
+    <div class="list-group list-group-flush">
+      {% for add in addenda %}
+      <div class="list-group-item">
+        <div class="d-flex justify-content-between">
+          <strong>{{ add.name }}</strong>
+          {% if add.new_closing_datetime %}
+          <span class="text-warning">
+            New Closing: {{ frappe.format_value(add.new_closing_datetime, {"fieldtype": "Datetime"}) }}
+          </span>
+          {% endif %}
+        </div>
+        <div class="mt-2">{{ add.changes }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <strong>Public Clarifications ({{ clarifications|length }})</strong>
+      {% if tender.status == "Published" %}
+      <a href="/ask-clarification?tender={{ tender.name }}" class="btn btn-sm btn-outline-primary">Ask a Question</a>
+      {% endif %}
+    </div>
+    <div class="list-group list-group-flush">
+      {% if clarifications %}
+        {% for item in clarifications %}
+        <div class="list-group-item">
+          <p class="mb-1"><strong>Q:</strong> {{ item.question }}</p>
+          <p class="mb-1 text-success"><strong>A:</strong> {{ item.answer }}</p>
+          {% if item.answered_on %}
+          <small class="text-muted">Answered {{ frappe.format_value(item.answered_on, {"fieldtype": "Datetime"}) }}</small>
+          {% endif %}
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="list-group-item text-muted">No public clarifications published yet.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if shortlist %}
+  <div class="card mb-4">
+    <div class="card-header"><strong>Shortlisted Bidders</strong></div>
+    <ul class="list-group list-group-flush">
+      {% for company in shortlist %}
+      <li class="list-group-item">{{ company }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
 </div>
 {% endblock %}

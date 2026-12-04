@@ -1,37 +1,137 @@
 {% extends "templates/web.html" %}
+
 {% block page_content %}
 <div class="container my-5">
-    <h2>My Bids</h2>
-    <table class="table table-bordered mt-3">
+  <h1 class="h3 mb-4">Bidder Dashboard</h1>
+
+  {% if not bidder %}
+  <div class="alert alert-warning">
+    No Bidder Profile is linked to your account. <a href="/register-bidder">Complete your registration</a> to participate in tenders.
+  </div>
+  {% else %}
+
+  <!-- PPRA Status Banner -->
+  <div class="card mb-4">
+    <div class="card-body d-flex justify-content-between align-items-center">
+      <div>
+        <h5 class="mb-1">{{ bidder.company_name }}</h5>
+        <span class="badge badge-{{ 'success' if bidder.status == 'Verified' else 'warning' }}">
+          {{ bidder.status }}
+        </span>
+        {% if bidder.ppra_registration_number %}
+        <span class="text-muted ml-2">PPRA Reg: <strong>{{ bidder.ppra_registration_number }}</strong></span>
+        {% endif %}
+      </div>
+      <div class="text-right">
+        {% if ppra_days_remaining is not none %}
+          {% if ppra_days_remaining < 0 %}
+            <span class="badge badge-danger">PPRA Expired ({{ ppra_days_remaining|abs }} days ago)</span>
+          {% elif ppra_days_remaining <= 30 %}
+            <span class="badge badge-warning">PPRA Expires in {{ ppra_days_remaining }} day(s)</span>
+          {% else %}
+            <span class="badge badge-info">PPRA Valid ({{ ppra_days_remaining }} days left)</span>
+          {% endif %}
+          <br><small class="text-muted">Expiry: {{ bidder.ppra_expiry_date }}</small>
+        {% else %}
+          <span class="text-muted small">No PPRA expiry date recorded</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Open Invitations -->
+  <div class="card mb-4">
+    <div class="card-header"><strong>Open Tender Invitations ({{ open_invitations|length }})</strong></div>
+    <div class="list-group list-group-flush">
+      {% if open_invitations %}
+        {% for inv in open_invitations %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ inv.title }}</strong> ({{ inv.tender }})<br>
+            <small class="text-muted">
+              {{ inv.organization }} &middot; Closes {{ frappe.format_value(inv.closing_datetime, {"fieldtype": "Datetime"}) }}
+            </small>
+          </div>
+          <div>
+            <span class="badge badge-secondary mr-2">{{ inv.response }}</span>
+            <a href="/invitation?token={{ inv.token }}" class="btn btn-sm btn-primary">Respond / View</a>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="list-group-item text-muted">No open invitations at this time.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Active Bids -->
+  <div class="card mb-4">
+    <div class="card-header"><strong>My Active Bids ({{ active_bids|length }})</strong></div>
+    <div class="table-responsive">
+      <table class="table mb-0">
         <thead>
-            <tr>
-                <th>Tender</th>
-                <th>Amount</th>
-                <th>Status</th>
-                <th>Submitted</th>
-                <th>Cooling-Off Ends</th>
-                <th>Actions</th>
-            </tr>
+          <tr>
+            <th>Bid ID</th>
+            <th>Tender</th>
+            <th>Organization</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Submitted On</th>
+          </tr>
         </thead>
         <tbody>
-        {% for b in bids %}
+          {% if active_bids %}
+            {% for b in active_bids %}
             <tr>
-                <td><a href="/tender?name={{ b.tender }}">{{ b.tender_title }}</a></td>
-                <td>{{ b.currency }} {{ b.bid_amount }}</td>
-                <td>{{ b.status }}</td>
-                <td>{{ b.submitted_on }}</td>
-                <td>{{ b.cooling_off_end or "-" }}</td>
-                <td>
-                    {% if b.in_cooling_off %}
-                        <a href="/debrief-request?tender={{ b.tender }}&bid={{ b.name }}" class="btn btn-sm btn-outline-primary">Request debrief</a>
-                        <a href="/lodge-complaint?tender={{ b.tender }}&bid={{ b.name }}" class="btn btn-sm btn-outline-danger">Lodge complaint</a>
-                    {% else %}-{% endif %}
-                </td>
+              <td>{{ b.name }}</td>
+              <td><a href="/tender?name={{ b.tender }}">{{ b.tender }}</a></td>
+              <td>{{ b.organization }}</td>
+              <td>{{ frappe.format_value(b.bid_amount, {"fieldtype": "Currency"}) }}</td>
+              <td><span class="badge badge-info">{{ b.status }}</span></td>
+              <td>{{ frappe.format_value(b.submitted_on, {"fieldtype": "Datetime"}) }}</td>
             </tr>
-        {% else %}
-            <tr><td colspan="6">No bids found.</td></tr>
-        {% endfor %}
+            {% endfor %}
+          {% else %}
+            <tr><td colspan="6" class="text-muted">You have not submitted any active bids yet.</td></tr>
+          {% endif %}
         </tbody>
-    </table>
+      </table>
+    </div>
+  </div>
+
+  <!-- Recent Public Awards in Bidder's Categories -->
+  <div class="card mb-4">
+    <div class="card-header"><strong>Recent Awards in Your Registered Categories</strong></div>
+    <div class="table-responsive">
+      <table class="table mb-0">
+        <thead>
+          <tr>
+            <th>Award</th>
+            <th>Tender</th>
+            <th>Organization</th>
+            <th>Awarded Amount</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if recent_awards %}
+            {% for aw in recent_awards %}
+            <tr>
+              <td>{{ aw.name }}</td>
+              <td><a href="/tender?name={{ aw.tender }}">{{ aw.tender }}</a></td>
+              <td>{{ aw.organization }}</td>
+              <td>{{ frappe.format_value(aw.bid_amount, {"fieldtype": "Currency"}) }}</td>
+              <td>{{ frappe.format_value(aw.creation, {"fieldtype": "Date"}) }}</td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr><td colspan="5" class="text-muted">No recent public awards found for your registered categories.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {% endif %}
 </div>
 {% endblock %}
