@@ -1,8 +1,10 @@
 import frappe
 from frappe.model.document import Document
+from frappe.rate_limiter import rate_limit 
 
 class EndofActivityReport(Document):
     @frappe.whitelist()
+    @rate_limit(limit=10, seconds=60)
     def prefill_from_contract(self):
         contract = frappe.get_doc("Procurement Contract", self.contract)
         award = frappe.get_doc("Award Decision", contract.award)

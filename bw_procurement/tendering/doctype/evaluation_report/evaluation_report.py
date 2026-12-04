@@ -1,8 +1,10 @@
 import frappe
 from frappe.model.document import Document
+from frappe.rate_limiter import rate_limit
 
 class EvaluationReport(Document):
     @frappe.whitelist()
+    @rate_limit(limit=10, seconds=60) 
     def generate_results(self):
         tender_name = frappe.db.get_value("Tender Evaluation", self.tender_evaluation, "tender")
         tender = frappe.get_doc("Tender", tender_name)
