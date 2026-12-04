@@ -1,6 +1,6 @@
 import frappe
 from frappe.tests import IntegrationTestCase
-from frappe.utils import add_days, nowdate
+from frappe.utils import add_days, nowdate, now_datetime
 from bw_procurement.tasks import check_ppra_expiry
 
 
@@ -8,11 +8,15 @@ test_ignore = [
     "Tender", "Organization", "Bidder Profile", "Category Code",
     "Currency", "User", "Procurement Policy", "Bid", "Bid Opening",
     "Tender Evaluation", "Evaluation Sheet", "Evaluation Report",
-    "Award Decision", "Contract", "Contract Variation"
+    "Award Decision", "Procurement Contract", "Contract Variation"
 ]
 
 
 class TestContractVariationAndCompliance(IntegrationTestCase):
+    @classmethod
+    def setUpClass(cls):
+        super(IntegrationTestCase, cls).setUpClass()
+
     def setUp(self):
         frappe.set_user("Administrator")
         self.suffix = frappe.generate_hash(length=6)
@@ -29,13 +33,79 @@ class TestContractVariationAndCompliance(IntegrationTestCase):
                 cat_data[df.fieldname] = f"CAT-{self.suffix}"
         self.category = frappe.get_doc(cat_data).insert(ignore_permissions=True)
 
+        self.bidder = frappe.get_doc({
+            "doctype": "Bidder Profile",
+            "company_name": f"Valid Bidder {self.suffix}",
+            "registration_number": f"REG-V-{self.suffix}",
+            "ppra_registration_number": f"PPRA-V-{self.suffix}",
+            "ppra_expiry_date": add_days(nowdate(), 365),
+            "categories": [{"category": self.category.name}]
+        }).insert(ignore_permissions=True)
+        frappe.db.set_value("Bidder Profile", self.bidder.name, "status", "Verified")
+
     def tearDown(self):
         frappe.set_user("Administrator")
 
-    def test_variation_exceeding_25_percent_rejected(self):
-        contract = frappe.get_doc({
-            "doctype": "Contract",
+    def _make_tender_and_award(self, is_sensitive=0, status="Published"):
+        tender = frappe.get_doc({
+            "doctype": "Tender",
+            "title": f"Tender {frappe.generate_hash(length=5)}",
             "organization": self.org.name,
+            "status": "Published",
+            "visibility": "Public",
+            "is_sensitive": is_sensitive,
+            "description": "Test tender.",
+            "categories": [{"category": self.category.name}],
+            "closing_datetime": add_days(now_datetime(), 5),
+            "currency": "BWP"
+        }).insert(ignore_permissions=True)
+
+        bid = frappe.get_doc({
+            "doctype": "Bid",
+            "tender": tender.name,
+            "bidder": self.bidder.name,
+            "bid_amount": 100000,
+            "integrity_declaration": 1
+        }).insert(ignore_permissions=True)
+
+        if status != "Published":
+            frappe.db.set_value("Tender", tender.name, "status", status)
+
+        ev = frappe.get_doc({
+            "doctype": "Tender Evaluation",
+            "tender": tender.name,
+            "members": [{"user": "Administrator", "role": "Chair", "declaration_signed": 1}]
+        }).insert(ignore_permissions=True)
+
+        rep = frappe.get_doc({
+            "doctype": "Evaluation Report",
+            "tender_evaluation": ev.name
+        }).insert(ignore_permissions=True)
+        frappe.db.set_value("Evaluation Report", rep.name, "docstatus", 1)
+
+        award = frappe.get_doc({
+            "doctype": "Award Decision",
+            "tender": tender.name,
+            "evaluation_report": rep.name,
+            "decision": "Award",
+            "bid": bid.name
+        }).insert(ignore_permissions=True)
+        frappe.db.set_value("Award Decision", award.name, {
+            "docstatus": 1,
+            "amount": 100000,
+            "cooling_off_end": add_days(nowdate(), -1)
+        })
+        return tender, bid, award
+
+    def test_variation_exceeding_25_percent_rejected(self):
+        tender, bid, award = self._make_tender_and_award()
+
+        contract = frappe.get_doc({
+            "doctype": "Procurement Contract",
+            "tender": tender.name,
+            "award": award.name,
+            "bid": bid.name,
+            "bidder": self.bidder.name,
             "contract_value": 100000,
             "status": "Active"
         }).insert(ignore_permissions=True)
@@ -44,7 +114,8 @@ class TestContractVariationAndCompliance(IntegrationTestCase):
         variation = frappe.get_doc({
             "doctype": "Contract Variation",
             "contract": contract.name,
-            "variation_amount": 30000,
+            "type": "Variation",
+            "amount_change": 30000,
             "reason": "Scope expansion"
         })
         self.assertRaises(frappe.ValidationError, variation.insert)
@@ -56,60 +127,38 @@ class TestContractVariationAndCompliance(IntegrationTestCase):
             "registration_number": f"REG-{self.suffix}",
             "ppra_registration_number": f"PPRA-{self.suffix}",
             "ppra_expiry_date": add_days(nowdate(), -5),
-            "status": "Verified",
             "categories": [{"category": self.category.name}]
         }).insert(ignore_permissions=True)
 
-        # First run suspends/expires bidder
+        # First run marks ppra_status as Expired
         check_ppra_expiry()
         bp.reload()
-        first_status = bp.status
-        self.assertNotEqual(first_status, "Verified")
+        self.assertEqual(bp.ppra_status, "Expired")
 
-        # Second run is idempotent (no duplicate alerts/errors, status unchanged)
+        # Second run is idempotent
         check_ppra_expiry()
         bp.reload()
-        self.assertEqual(bp.status, first_status)
+        self.assertEqual(bp.ppra_status, "Expired")
 
     def test_public_awards_excludes_sensitive_and_cancelled(self):
-        public_award = frappe.get_doc({
-            "doctype": "Award Decision",
-            "organization": self.org.name,
-            "award_amount": 50000,
-            "is_sensitive": 0
-        }).insert(ignore_permissions=True)
-        public_award.submit()
+        from bw_procurement.www.awards import get_context
 
-        sensitive_award = frappe.get_doc({
-            "doctype": "Award Decision",
-            "organization": self.org.name,
-            "award_amount": 75000,
-            "is_sensitive": 1
-        }).insert(ignore_permissions=True)
-        sensitive_award.submit()
+        pub_tender, _, _ = self._make_tender_and_award(is_sensitive=0, status="Awarded")
+        sens_tender, _, _ = self._make_tender_and_award(is_sensitive=1, status="Awarded")
+        canc_tender, _, _ = self._make_tender_and_award(is_sensitive=0, status="Cancelled")
 
-        cancelled_award = frappe.get_doc({
-            "doctype": "Award Decision",
-            "organization": self.org.name,
-            "award_amount": 60000,
-            "is_sensitive": 0
-        }).insert(ignore_permissions=True)
-        cancelled_award.submit()
-        cancelled_award.cancel()
+        ctx = frappe._dict()
+        get_context(ctx)
+        visible_tenders = [a["tender_name"] for a in ctx.awards]
 
-        # Verify public awards query excludes sensitive & cancelled records
-        visible_awards = frappe.get_all(
-            "Award Decision",
-            filters={"docstatus": 1, "is_sensitive": 0},
-            pluck="name"
-        )
-        self.assertIn(public_award.name, visible_awards)
-        self.assertNotIn(sensitive_award.name, visible_awards)
-        self.assertNotIn(cancelled_award.name, visible_awards)
+        self.assertIn(pub_tender.name, visible_tenders)
+        self.assertNotIn(sens_tender.name, visible_tenders)
+        self.assertNotIn(canc_tender.name, visible_tenders)
 
     def test_procurement_record_report_output(self):
         from frappe.desk.query_report import run
+        tender, _, _ = self._make_tender_and_award()
         if frappe.db.exists("Report", "Procurement Record"):
-            result = run("Procurement Record", filters={})
+            result = run("Procurement Record", filters={"tender": tender.name})
             self.assertIn("columns", result)
             self.assertIn("result", result)

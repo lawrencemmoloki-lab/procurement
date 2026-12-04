@@ -56,7 +56,7 @@ class TestPreTenderGovernance(IntegrationTestCase):
                 {"action": "Approve Requisition", "role": "Accounting Officer", "max_value": 500000},
                 {"action": "Award Tender", "role": "Accounting Officer", "max_value": 500000}
             ]
-        }).insert(ignore_permissions=True)S
+        }).insert(ignore_permissions=True)
 
     def tearDown(self):
         frappe.set_user("Administrator")
