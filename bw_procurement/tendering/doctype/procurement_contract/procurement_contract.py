@@ -1,6 +1,7 @@
 import frappe
 from frappe.model.document import Document
 from frappe.utils import getdate, today, add_days
+from frappe.rate_limiter import rate_limit 
 
 class ProcurementContract(Document):
     def before_insert(self):
@@ -39,6 +40,7 @@ class ProcurementContract(Document):
                 frappe.msgprint("Warning: Contract signed more than 21 days after cooling-off ended (Reg 68(3)).")
 
     @frappe.whitelist()
+    @rate_limit(limit=10, seconds=60)
     def create_purchase_order(self):
         if not frappe.has_permission("Purchase Order", "create"):
             frappe.throw("You do not have permission to create a Purchase Order.", frappe.PermissionError)

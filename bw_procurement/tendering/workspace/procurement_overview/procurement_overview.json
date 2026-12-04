@@ -1,0 +1,146 @@
+{
+ "charts": [
+  {
+   "chart_name": "Awards Value by Month",
+   "label": "Awards Value by Month"
+  },
+  {
+   "chart_name": "Bids per Tender",
+   "label": "Bids per Tender"
+  },
+  {
+   "chart_name": "Average Days Publish to Award",
+   "label": "Average Days Publish to Award"
+  },
+  {
+   "chart_name": "Bid Win Rate by Bidder Category",
+   "label": "Bid Win Rate by Bidder Category"
+  }
+ ],
+ "content": "[{\"id\": \"hdr1\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eProcurement Overview\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"crd1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Tenders\", \"col\": 3}}, {\"id\": \"crd2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Bids Received This Month\", \"col\": 3}}, {\"id\": \"crd3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Awards This FY\", \"col\": 3}}, {\"id\": \"crd4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Complaints Open\", \"col\": 3}}]",
+ "creation": "2026-12-04 15:42:52.028970",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Procurement Overview",
+ "link_type": "DocType",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Tender Cycle Time",
+   "link_count": 0,
+   "link_to": "Tender Cycle Time",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Tender",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Price Deviation vs Reference",
+   "link_count": 0,
+   "link_to": "Price Deviation vs Reference",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Tender",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Citizenship Category Spread",
+   "link_count": 0,
+   "link_to": "Citizenship Category Spread",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Bidder Profile",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Bidder Activity",
+   "link_count": 0,
+   "link_to": "Bidder Activity",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Bidder Profile",
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-04 15:56:10.383308",
+ "modified_by": "Administrator",
+ "module": "Tendering",
+ "name": "Procurement Overview",
+ "number_cards": [
+  {
+   "label": "Open Tenders",
+   "number_card_name": "Open Tenders"
+  },
+  {
+   "label": "Bids Received This Month",
+   "number_card_name": "Bids Received This Month"
+  },
+  {
+   "label": "Awards This FY",
+   "number_card_name": "Awards This FY"
+  },
+  {
+   "label": "Complaints Open",
+   "number_card_name": "Complaints Open"
+  }
+ ],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 0.0,
+ "shortcuts": [
+  {
+   "doc_view": "",
+   "label": "Tenders",
+   "link_to": "Tender",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "Requisitions",
+   "link_to": "Procurement Requisition",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "Bid Openings",
+   "link_to": "Bid Opening",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "Award Decisions",
+   "link_to": "Award Decision",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "Contracts",
+   "link_to": "Procurement Contract",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "Procurement Record",
+   "link_to": "Procurement Record",
+   "report_ref_doctype": "Tender",
+   "type": "Report"
+  }
+ ],
+ "standard": 1,
+ "title": "Procurement Overview",
+ "type": "Workspace"
+}

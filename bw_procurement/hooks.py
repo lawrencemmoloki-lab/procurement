@@ -6,23 +6,39 @@ app_email = "lawmmoloki@gmail.com"
 app_license = "mit"
 
 
-
-
 fixtures = [
     {"dt": "Category Code"},
     {
         "dt": "Role",
-        "filters": [["name", "in", ["Procurement Officer", "Bidder", "Evaluator", "Accounting Officer", "Finance Officer"]]],
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "Procurement Officer",
+                    "Bidder",
+                    "Evaluator",
+                    "Accounting Officer",
+                    "Finance Officer",
+                ],
+            ]
+        ],
     },
     {"dt": "Workflow"},
     {"dt": "Workflow State"},
     {"dt": "Workflow Action Master"},
+    {"dt": "Number Card", "filters": [["module", "=", "Tendering"]]},
+    {"dt": "Dashboard Chart", "filters": [["module", "=", "Tendering"]]},
+    {"dt": "Dashboard", "filters": [["name", "=", "Procurement Overview"]]},
 ]
 
 
-
-permission_query_conditions = {"Bid": "bw_procurement.permissions.bid_query_conditions"}
-has_permission = {"Bid": "bw_procurement.permissions.bid_has_permission"}
+permission_query_conditions = {
+    "Bid": "bw_procurement.permissions.bid_query_conditions"
+}
+has_permission = {
+    "Bid": "bw_procurement.permissions.bid_has_permission"
+}
 
 
 scheduler_events = {
@@ -34,7 +50,6 @@ scheduler_events = {
         "bw_procurement.tasks.check_overdue_complaints"
     ]
 }
-
 
 
 # Apps

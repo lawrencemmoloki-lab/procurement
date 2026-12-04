@@ -1,0 +1,46 @@
+name: CI
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.6
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports: ["3306:3306"]
+        options: --health-cmd="mysqladmin ping -h localhost -proot" --health-interval=5s --health-timeout=5s --health-retries=10
+      redis:
+        image: redis:alpine
+        ports: ["6379:6379"]
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Bench & Frappe/ERPNext
+        run: |
+          pip install frappe-bench
+          bench init --skip-redis-config-generation --frappe-branch version-16 ~/frappe-bench
+          cd ~/frappe-bench
+          bench set-config -g db_host 127.0.0.1
+          bench set-config -g redis_cache redis://127.0.0.1:6379
+          bench set-config -g redis_queue redis://127.0.0.1:6379
+          bench get-app --branch version-16 erpnext
+          ln -s $GITHUB_WORKSPACE ~/frappe-bench/apps/bw_procurement
+          ./env/bin/pip install -e ~/frappe-bench/apps/bw_procurement
+          bench new-site test_site --mariadb-root-password root --admin-password admin --install-app erpnext --install-app bw_procurement
+          bench --site test_site set-config allow_tests true
+      - name: Run Tests
+        run: |
+          cd ~/frappe-bench
+          bench --site test_site run-tests --app bw_procurement

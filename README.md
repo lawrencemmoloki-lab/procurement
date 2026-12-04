@@ -1,33 +1,84 @@
-### Bw Procurement
+# BW Procurement
 
-Buy & Sell All-In-One
+A two-sided tender platform built on Frappe and ERPNext. Organizations
+(government or private) publish tenders, and bidders respond, on one site.
 
-### Installation
+> Status: in development. Learning project, not an official procurement system.
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+## What it does
 
-```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch version-16
-bench install-app bw_procurement
-```
+- Organizations create, publish and evaluate tenders in the Frappe Desk.
+- Bidders register, browse public tenders and submit sealed bids on a portal.
+- Rules are set per organization through a Procurement Policy, with a
+  **Public (Act-aligned)** preset and a **Private (simple)** preset.
 
-### Contributing
+## Features
 
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+- [x] Organizations, Procurement Policy, Bidder Profile, Category Code taxonomy
+- [x] Tender creation and publishing, with a public `/tenders` page
+- [ ] Bidder registration and sealed bid submission
+- [ ] Bid opening with witnesses, and bid confidentiality until opening
+- [ ] Evaluation sheets, evaluation report and award decision
+- [ ] Debrief requests, complaints and cooling-off
+- [ ] Contract and ERPNext Purchase Order creation
+- [ ] Annual plan, requisition, funds confirmation and approval limits
+- [ ] Price-reasonableness check against a reference price
 
-```bash
-cd apps/bw_procurement
-pre-commit install
-```
+## Roles
 
-Pre-commit is configured to use the following tools for checking and formatting your code:
+Procurement Officer, Evaluator, Accounting Officer, Finance Officer, Bidder,
+System Manager.
 
-- ruff
-- eslint
-- prettier
-- pyupgrade
+## How it is organised
 
-### License
+| Module | Contents |
+| --- | --- |
+| Procurement Masters | Organization, Procurement Policy, Bidder Profile, Category Code |
+| Tendering | Tender, Bid, Bid Opening, Evaluation, Award, Complaint, Contract |
+
+- One site, with **Organization** as the tenant key, enforced by User Permissions.
+- Bidder Profile is platform-level. ERPNext Supplier is a buyer's own vendor record.
+- One state machine with optional steps switched by the policy, not a workflow per organization.
+
+## Installation
+
+    bench get-app <repo-url>
+    bench --site <site> install-app bw_procurement
+    bench --site <site> migrate
+
+Requires Frappe and ERPNext on the same version-16 branch.
+
+## Rule sources
+
+Workflows follow the Public Procurement Act, 2021 and the Public Procurement
+Regulations, 2023 (Botswana), plus PPRA Circular 2 of 2026 and the registration
+codes document. Thresholds, periods and margins are configurable, because many
+are set by Authority guidelines. Verify against the official sources before
+relying on any rule.
+
+## Known limitations
+
+- The platform administrator and database administrators can read all data.
+  Sealed-bid protection relies on Frappe permissions and audit logs only.
+- Not a replacement for the National eProcurement System or for notices that
+  the Act requires public bodies to publish.
+- Supplies only in v1. Works and consultancy categories are in the taxonomy
+  but have no dedicated workflow.
+
+## Documentation
+
+- `docs/SCOPE.md` has the scope, roles and trust and permissions design.
+- `docs/DECISIONS.md` has dated design decisions with reasons.
+
+## Testing
+
+    bench --site <site> set-config allow_tests true
+    bench --site <site> run-tests --app bw_procurement
+
+## Author
+
+lawrencemmoloki https://github.com/lawrencemmoloki-lab
+
+## Licence
 
 mit

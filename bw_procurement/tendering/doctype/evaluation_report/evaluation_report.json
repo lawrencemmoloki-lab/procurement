@@ -62,7 +62,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-03 19:02:13.980396",
+ "modified": "2026-12-04 14:06:27.979919",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Evaluation Report",
@@ -92,5 +92,6 @@
  "rows_threshold_for_grid_search": 20,
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1
 }

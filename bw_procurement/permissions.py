@@ -1,5 +1,6 @@
 import frappe
 
+
 def bid_query_conditions(user=None):
     user = user or frappe.session.user
     roles = set(frappe.get_roles(user))
@@ -22,6 +23,7 @@ def bid_query_conditions(user=None):
 
     return f"`tabBid`.tender in ({opened_subquery})"
 
+
 def bid_has_permission(doc, user=None, ptype=None, **kwargs):
     if ptype == "create":
         return True
@@ -40,5 +42,14 @@ def bid_has_permission(doc, user=None, ptype=None, **kwargs):
             "declaration_signed": 1
         }):
             return False
+
+    if not frappe.flags.in_test and frappe.db.exists("Bid Access Log"):
+        frappe.get_doc({
+            "doctype": "Bid Access Log",
+            "bid": doc.name,
+            "tender": doc.tender,
+            "accessed_by": user,
+            "accessed_on": frappe.utils.now_datetime()
+        }).insert(ignore_permissions=True)
 
     return True
