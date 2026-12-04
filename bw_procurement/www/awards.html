@@ -1,0 +1,29 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div class="container my-5">
+    <h2>Published Contract Awards</h2>
+    {% for a in awards %}
+    <div class="card my-3">
+        <div class="card-body">
+            <h5>{{ a.tender_title }} ({{ a.tender_name }})</h5>
+            <p><strong>Organization:</strong> {{ a.organization }} | <strong>Awarded Bidder:</strong> {{ a.awarded_bidder }} | <strong>Amount:</strong> {{ a.amount }} | <strong>Date:</strong> {{ a.published_on }}</p>
+            {% if a.opening_entries %}
+            <details>
+                <summary>Public Bid Opening Record</summary>
+                <table class="table table-sm mt-2">
+                    <thead><tr><th>Bidder</th><th>Opened Amount</th></tr></thead>
+                    <tbody>
+                    {% for e in a.opening_entries %}
+                        <tr><td>{{ e.bidder_name }}</td><td>{{ e.amount }}</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </details>
+            {% endif %}
+        </div>
+    </div>
+    {% else %}
+    <p>No published awards available.</p>
+    {% endfor %}
+</div>
+{% endblock %}
