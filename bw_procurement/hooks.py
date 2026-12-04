@@ -27,10 +27,9 @@ fixtures = [
     {"dt": "Workflow"},
     {"dt": "Workflow State"},
     {"dt": "Workflow Action Master"},
-    {"dt": "Number Card", "filters": [["module", "=", "Tendering"]]},
-    {"dt": "Dashboard Chart", "filters": [["module", "=", "Tendering"]]},
-    {"dt": "Dashboard", "filters": [["name", "=", "Procurement Overview"]]},
+    {"dt": "Notification", "filters": [["module", "=", "Tendering"]]},
 ]
+
 
 
 permission_query_conditions = {

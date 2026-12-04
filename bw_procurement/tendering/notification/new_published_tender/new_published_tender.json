@@ -1,0 +1,34 @@
+{
+ "attach_files": "",
+ "attach_print": 0,
+ "channel": "Email",
+ "condition": "doc.status == 'Published' and doc.visibility != 'Invite Only'",
+ "condition_type": "Python",
+ "creation": "2026-12-04 20:05:06.341823",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Tender",
+ "enabled": 1,
+ "event": "Value Change",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "<p>A new tender matching your registered categories has been published.</p><p><strong>Tender:</strong> {{ doc.title }} ({{ doc.name }})<br><strong>Status:</strong> {{ doc.status }}</p><p><a href='{{ frappe.utils.get_url(\"/tender?name=\" + doc.name) }}'>View Tender on Portal</a></p>",
+ "message_type": "Markdown",
+ "minutes_offset": 0,
+ "modified": "2026-12-04 20:05:06.341823",
+ "modified_by": "Administrator",
+ "module": "Tendering",
+ "name": "New Published Tender",
+ "notification_type": "Alert",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_role": "Bidder"
+  }
+ ],
+ "send_system_notification": 0,
+ "send_to_all_assignees": 0,
+ "subject": "New Tender Published: {{ doc.title }}",
+ "value_changed": "status"
+}

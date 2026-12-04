@@ -1,0 +1,1 @@
+<p>A public clarification has been answered for a tender.</p><p><strong>Tender:</strong> {{ frappe.db.get_value('Tender', doc.tender, 'title') }} ({{ doc.tender }})<br><strong>Status:</strong> {{ frappe.db.get_value('Tender', doc.tender, 'status') }}</p><p><a href='{{ frappe.utils.get_url("/tender?name=" + doc.tender) }}'>View Clarification on Portal</a></p>

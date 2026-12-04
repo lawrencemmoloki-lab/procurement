@@ -1,0 +1,1 @@
+<p>Reminder: The following tender closes in 48 hours.</p><p><strong>Tender:</strong> {{ doc.title }} ({{ doc.name }})<br><strong>Status:</strong> {{ doc.status }}</p><p><a href='{{ frappe.utils.get_url("/tender?name=" + doc.name) }}'>View Tender on Portal</a></p>

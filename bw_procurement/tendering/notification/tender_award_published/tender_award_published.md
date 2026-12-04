@@ -1,0 +1,1 @@
+<p>An award decision has been published for a tender.</p><p><strong>Tender:</strong> {{ frappe.db.get_value('Tender', doc.tender, 'title') }} ({{ doc.tender }})<br><strong>Status:</strong> Awarded</p><p><a href='{{ frappe.utils.get_url("/tender?name=" + doc.tender) }}'>View Tender Status on Portal</a></p>
