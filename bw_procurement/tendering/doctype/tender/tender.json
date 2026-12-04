@@ -19,7 +19,11 @@
   "status",
   "published_on",
   "categories",
-  "invited_bidders"
+  "invited_bidders",
+  "requisition",
+  "method_justification",
+  "reference_price",
+  "price_guide_ref"
  ],
  "fields": [
   {
@@ -114,13 +118,35 @@
    "fieldtype": "Table",
    "label": " Invited Bidders",
    "options": "Tender Invitee"
+  },
+  {
+   "fieldname": "requisition",
+   "fieldtype": "Link",
+   "label": "Procurement Requisition",
+   "options": "Procurement Requisition"
+  },
+  {
+   "fieldname": "method_justification",
+   "fieldtype": "Text",
+   "label": "Method Justification",
+   "mandatory_depends_on": "eval:doc.method!='Open domestic bidding'"
+  },
+  {
+   "fieldname": "reference_price",
+   "fieldtype": "Currency",
+   "label": "Reference Price"
+  },
+  {
+   "fieldname": "price_guide_ref",
+   "fieldtype": "Data",
+   "label": "Price Guide Ref"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-03 19:19:59.019431",
+ "modified": "2026-12-04 12:35:30.924885",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Tender",
@@ -136,6 +162,18 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Procurement Officer",
    "share": 1,
    "write": 1
   }

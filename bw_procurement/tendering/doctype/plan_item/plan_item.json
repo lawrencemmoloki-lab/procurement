@@ -1,0 +1,82 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-12-04 11:57:08.101494",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "description",
+  "procurement_class",
+  "estimated_cost",
+  "method",
+  "planned_publication",
+  "planned_closing",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "procurement_class",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Procurement Class",
+   "options": "Services\nSupplies\nConsultants"
+  },
+  {
+   "fieldname": "estimated_cost",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Estimated Cost",
+   "reqd": 1
+  },
+  {
+   "fieldname": "method",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Method",
+   "options": "Open domestic bidding\nRequest for quotations"
+  },
+  {
+   "fieldname": "planned_publication",
+   "fieldtype": "Date",
+   "label": "Planned Publication"
+  },
+  {
+   "fieldname": "planned_closing",
+   "fieldtype": "Date",
+   "label": "Planned Closing"
+  },
+  {
+   "default": "Planned",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Planned\nRequisitioned\nTendered"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-04 11:57:08.101494",
+ "modified_by": "Administrator",
+ "module": "Tendering",
+ "name": "Plan Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

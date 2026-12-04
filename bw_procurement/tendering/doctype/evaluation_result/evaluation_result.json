@@ -13,7 +13,11 @@
   "compliant_votes",
   "non_compliant_votes",
   "compliant",
-  "rank"
+  "rank",
+  "reference_price",
+  "deviation_percent",
+  "within_tolerance",
+  "justification"
  ],
  "fields": [
   {
@@ -67,6 +71,33 @@
    "in_list_view": 1,
    "label": "Rank",
    "read_only": 1
+  },
+  {
+   "fieldname": "reference_price",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Reference Price",
+   "read_only": 1
+  },
+  {
+   "fieldname": "deviation_percent",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Deviation %",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "within_tolerance",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Within Tolerance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "justification",
+   "fieldtype": "Small Text",
+   "label": "Price Justification"
   }
  ],
  "grid_page_length": 50,
@@ -74,7 +105,7 @@
  "istable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-03 18:57:59.793141",
+ "modified": "2026-12-04 12:06:36.856819",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Evaluation Result",
