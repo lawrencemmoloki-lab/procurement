@@ -1,6 +1,7 @@
 import frappe
 from frappe.model.document import Document
 from frappe.utils import now_datetime, today, add_days
+from bw_procurement.utils import check_approval_limit
 
 class AwardDecision(Document):
     def validate(self):
@@ -9,6 +10,13 @@ class AwardDecision(Document):
         if self.decision == "Cancel tender" and not (self.reason or "").strip():
             frappe.throw("Reason is mandatory when cancelling a tender.")
 
+    def before_submit(self):
+        if self.decision == "Award":
+            tender_org = frappe.db.get_value("Tender", self.tender, "organization")
+            award_amount = self.amount or frappe.db.get_value("Bid", self.bid, "bid_amount") or 0
+            check_approval_limit(tender_org, "Award Tender", award_amount)
+
+    
     def on_submit(self):
         tender = frappe.get_doc("Tender", self.tender)
         policy_name = frappe.db.get_value("Procurement Policy", {"organization": tender.organization}, "name")
