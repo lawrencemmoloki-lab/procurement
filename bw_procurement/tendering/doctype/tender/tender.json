@@ -24,7 +24,10 @@
   "method_justification",
   "reference_price",
   "price_guide_ref",
-  "is_sensitive"
+  "is_sensitive",
+  "pre_bid_meeting_on",
+  "pre_bid_minutes",
+  "publish_shortlist"
  ],
  "fields": [
   {
@@ -147,13 +150,29 @@
    "fieldname": "is_sensitive",
    "fieldtype": "Check",
    "label": "Is Sensitive"
+  },
+  {
+   "fieldname": "pre_bid_meeting_on",
+   "fieldtype": "Datetime",
+   "label": "Pre-Bid Meeting On"
+  },
+  {
+   "fieldname": "pre_bid_minutes",
+   "fieldtype": "Text Editor",
+   "label": "Pre-Bid Minutes"
+  },
+  {
+   "default": "0",
+   "fieldname": "publish_shortlist",
+   "fieldtype": "Check",
+   "label": "Publish Shortlist"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-04 14:06:26.764786",
+ "modified": "2026-12-04 19:18:13.786684",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Tender",

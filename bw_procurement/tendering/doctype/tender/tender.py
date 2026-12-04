@@ -1,9 +1,18 @@
 import frappe
 from frappe.model.document import Document
 from frappe.utils import now_datetime, get_datetime, date_diff
+from frappe.rate_limiter import rate_limit
+
 
 class Tender(Document):
     def validate(self):
+        if self.organization:
+            org_status = frappe.db.get_value("Organization", self.organization, "status")
+            if org_status != "Approved":
+                frappe.throw(
+                    f"Organization must be Approved before creating or publishing tenders (current status: {org_status})."
+                )
+
         if self.method != "Open domestic bidding" and not (self.method_justification or "").strip():
             frappe.throw("Method justification is required for non-open procurement methods (s.53(3)).")
 
@@ -15,6 +24,7 @@ class Tender(Document):
                         frappe.throw(f"Cannot modify {field} after the Tender is Published.")
 
     @frappe.whitelist()
+    @rate_limit(limit=10, seconds=60)
     def publish(self):
         policy_name = frappe.db.get_value("Procurement Policy", {"organization": self.organization}, "name")
         policy = frappe.get_doc("Procurement Policy", policy_name) if policy_name else None

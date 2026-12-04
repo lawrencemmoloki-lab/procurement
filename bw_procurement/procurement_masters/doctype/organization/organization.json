@@ -15,7 +15,11 @@
   "phone",
   "website",
   "address",
-  "company"
+  "company",
+  "policy_preset",
+  "created_by_user",
+  "invite_user_btn",
+  "members"
  ],
  "fields": [
   {
@@ -74,13 +78,39 @@
    "fieldtype": "Link",
    "label": "ERPNext Company",
    "options": "Company"
+  },
+  {
+   "default": "Public",
+   "fieldname": "policy_preset",
+   "fieldtype": "Select",
+   "label": "Policy Preset",
+   "options": "Public\nPrivate",
+   "reqd": 1
+  },
+  {
+   "fieldname": "created_by_user",
+   "fieldtype": "Link",
+   "label": "Created By User",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "invite_user_btn",
+   "fieldtype": "Button",
+   "label": "Invite User"
+  },
+  {
+   "fieldname": "members",
+   "fieldtype": "Table",
+   "label": "Members",
+   "options": "Organization Member"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-03 19:19:59.109529",
+ "modified": "2026-12-04 19:18:32.258835",
  "modified_by": "Administrator",
  "module": "Procurement Masters",
  "name": "Organization",
@@ -96,6 +126,66 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Organization Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Procurement Officer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounting Officer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Finance Officer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Evaluator",
    "share": 1,
    "write": 1
   }
