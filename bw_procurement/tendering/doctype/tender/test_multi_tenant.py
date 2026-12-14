@@ -49,12 +49,25 @@ class TestMultiTenantAndCompliance(unittest.TestCase):
         self.bidder = frappe.get_doc({
             "doctype": "Bidder Profile",
             "company_name": f"Alpha Supplies {self.suffix}",
+            "registration_number": f"REG-{frappe.generate_hash(length=6)}",
             "status": "Verified",
             "ppra_registration_number": f"PPRA-{self.suffix}",
             "ppra_expiry_date": add_days(now_datetime(), 90).date(),
         })
         self.bidder.append("users", {"user": self.bidder_email})
         self.bidder.insert(ignore_permissions=True)
+        frappe.db.set_value("Bidder Profile", self.bidder.name, "status", "Verified")
+
+        cat_meta = frappe.get_meta("Category Code")
+        cat_data = {"doctype": "Category Code"}
+        for df in cat_meta.fields:
+            if df.reqd and df.fieldtype in ("Data", "Small Text"):
+                cat_data[df.fieldname] = f"CAT-{self.suffix}"
+        self.category = frappe.get_doc(cat_data).insert(ignore_permissions=True)
+        self.bidder.reload()
+        self.bidder.append("categories", {"category": self.category.name})
+        self.bidder.save(ignore_permissions=True)
+        frappe.db.set_value("Bidder Profile", self.bidder.name, "status", "Verified")
 
     def tearDown(self):
         frappe.set_user("Administrator")
@@ -64,7 +77,7 @@ class TestMultiTenantAndCompliance(unittest.TestCase):
         pending_org = frappe.get_doc({
             "doctype": "Organization",
             "organization_name": f"Pending Org {self.suffix}",
-            "status": "Pending",
+            "status": "Pending approval",
         }).insert(ignore_permissions=True)
 
         tender = frappe.get_doc({
@@ -80,6 +93,8 @@ class TestMultiTenantAndCompliance(unittest.TestCase):
         tender = frappe.get_doc({
             "doctype": "Tender",
             "title": f"QA Tender {self.suffix}",
+            "description": "Test tender scope and technical specifications.",
+            "categories": [{"category": self.category.name}],
             "organization": self.org_a.name,
             "method": "Open domestic bidding",
             "status": "Published",
@@ -113,6 +128,8 @@ class TestMultiTenantAndCompliance(unittest.TestCase):
         tender = frappe.get_doc({
             "doctype": "Tender",
             "title": f"Addendum Tender {self.suffix}",
+            "description": "Test tender scope and technical specifications.",
+            "categories": [{"category": self.category.name}],
             "organization": self.org_a.name,
             "method": "Open domestic bidding",
             "status": "Published",
@@ -135,9 +152,11 @@ class TestMultiTenantAndCompliance(unittest.TestCase):
         tender = frappe.get_doc({
             "doctype": "Tender",
             "title": f"Invite Tender {self.suffix}",
+            "description": "Test tender scope and technical specifications.",
+            "categories": [{"category": self.category.name}],
             "organization": self.org_a.name,
             "method": "Open domestic bidding",
-            "visibility": "Invite Only",
+            "visibility": "Invite only",
             "status": "Published",
             "published_on": now_datetime(),
             "closing_datetime": add_days(now_datetime(), 14),

@@ -36,7 +36,8 @@ class TestPreTenderGovernance(IntegrationTestCase):
 
         self.org = frappe.get_doc({
             "doctype": "Organization",
-            "organization_name": f"Public Ministry {suffix}"
+            "organization_name": f"Public Ministry {suffix}",
+            "status": "Approved",
         }).insert(ignore_permissions=True)
 
         self.policy = frappe.get_doc({

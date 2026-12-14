@@ -3,7 +3,8 @@ from frappe.model.document import Document
 
 class Organization(Document):
     def before_insert(self):
-        self.status = "Pending approval"
+        if not (self.status and (frappe.session.user == 'Administrator' or 'System Manager' in frappe.get_roles())):
+            self.status = 'Pending approval'
         self.created_by_user = frappe.session.user
         if not any(m.user == frappe.session.user for m in self.get("members", [])):
             self.append("members", {"user": frappe.session.user, "role": "Organization Admin", "active": 1})

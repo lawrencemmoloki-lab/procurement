@@ -31,6 +31,7 @@ class TestPostAward(IntegrationTestCase):
             company = frappe.get_doc({
                 "doctype": "Company",
                 "company_name": f"Test Co {suffix}",
+                "registration_number": f"REG-{frappe.generate_hash(length=6)}",
                 "abbr": f"T{suffix[:3]}",
                 "default_currency": "BWP",
                 "country": "Botswana"
@@ -46,6 +47,7 @@ class TestPostAward(IntegrationTestCase):
         self.org = frappe.get_doc({
             "doctype": "Organization",
             "organization_name": f"Ministry Slice4 {suffix}",
+            "status": "Approved",
             "company": company
         }).insert(ignore_permissions=True)
 

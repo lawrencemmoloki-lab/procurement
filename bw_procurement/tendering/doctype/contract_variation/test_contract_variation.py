@@ -23,7 +23,8 @@ class TestContractVariationAndCompliance(IntegrationTestCase):
 
         self.org = frappe.get_doc({
             "doctype": "Organization",
-            "organization_name": f"Ministry CI {self.suffix}"
+            "organization_name": f"Ministry CI {self.suffix}",
+            "status": "Approved",
         }).insert(ignore_permissions=True)
 
         cat_meta = frappe.get_meta("Category Code")

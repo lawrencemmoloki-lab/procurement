@@ -32,7 +32,8 @@ class TestBid(IntegrationTestCase):
         # Create unique Organization per test run
         self.org = frappe.get_doc({
             "doctype": "Organization",
-            "organization_name": f"Test Ministry BW {suffix}"
+            "organization_name": f"Test Ministry BW {suffix}",
+            "status": "Approved",
         }).insert(ignore_permissions=True)
 
         # Create Verified Bidder A (with matching category) & Unverified Bidder B

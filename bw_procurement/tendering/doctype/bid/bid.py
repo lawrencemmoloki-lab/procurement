@@ -58,7 +58,7 @@ class Bid(Document):
             frappe.throw("Your registered categories do not match this tender.")
 
         # 7. Invite-only & acceptance check
-        if tender.visibility == "Invite Only":
+        if tender.visibility == "Invite only":
             invited = {row.bidder for row in tender.get("invited_bidders", [])}
             if self.bidder not in invited:
                 frappe.throw("This tender is invite-only.")

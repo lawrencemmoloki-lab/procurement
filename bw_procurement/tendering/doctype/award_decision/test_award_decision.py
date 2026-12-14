@@ -36,7 +36,8 @@ class TestEvaluationAndAward(IntegrationTestCase):
 
         self.org = frappe.get_doc({
             "doctype": "Organization",
-            "organization_name": f"Ministry Slice3 {suffix}"
+            "organization_name": f"Ministry Slice3 {suffix}",
+            "status": "Approved",
         }).insert(ignore_permissions=True)
 
         self.policy = frappe.get_doc({
