@@ -16,13 +16,13 @@ A two-sided tender platform built on Frappe and ERPNext. Organizations
 
 - [x] Organizations, Procurement Policy, Bidder Profile, Category Code taxonomy
 - [x] Tender creation and publishing, with a public `/tenders` page
-- [ ] Bidder registration and sealed bid submission
-- [ ] Bid opening with witnesses, and bid confidentiality until opening
-- [ ] Evaluation sheets, evaluation report and award decision
-- [ ] Debrief requests, complaints and cooling-off
-- [ ] Contract and ERPNext Purchase Order creation
-- [ ] Annual plan, requisition, funds confirmation and approval limits
-- [ ] Price-reasonableness check against a reference price
+- [x] Bidder registration and sealed bid submission
+- [x] Bid opening with witnesses, and bid confidentiality until opening
+- [x] Evaluation sheets, evaluation report and award decision
+- [x] Debrief requests, complaints and cooling-off
+- [x] Contract and ERPNext Purchase Order creation
+- [x] Annual plan, requisition, funds confirmation and approval limits
+- [x] Price-reasonableness check against a reference price
 
 ## Roles
 
