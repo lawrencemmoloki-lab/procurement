@@ -37,7 +37,7 @@
   "docstatus": 0,
   "doctype": "Dashboard",
   "is_default": 0,
-  "is_standard": 1,
+  "is_standard": 0,
   "modified": "2026-12-04 15:38:25.240560",
   "module": "Tendering",
   "name": "Procurement Overview"
