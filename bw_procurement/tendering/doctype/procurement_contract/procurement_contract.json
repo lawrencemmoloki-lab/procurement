@@ -107,7 +107,7 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 12:24:08.101623",
+ "modified": "2026-12-16 16:19:17.118929",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Procurement Contract",
@@ -159,6 +159,7 @@
   {
    "email": 1,
    "export": 1,
+   "if_owner": 1,
    "print": 1,
    "read": 1,
    "report": 1,

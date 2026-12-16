@@ -28,6 +28,8 @@ class TestPostAward(IntegrationTestCase):
 
         company = frappe.db.get_value("Company", {}, "name")
         if not company:
+            if not frappe.db.exists("Warehouse Type", "Transit"):
+                frappe.get_doc({"doctype": "Warehouse Type", "name": "Transit"}).insert(ignore_permissions=True)
             company = frappe.get_doc({
                 "doctype": "Company",
                 "company_name": f"Test Co {suffix}",
