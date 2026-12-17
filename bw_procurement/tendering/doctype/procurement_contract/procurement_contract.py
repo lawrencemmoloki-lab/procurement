@@ -78,6 +78,17 @@ class ProcurementContract(Document):
             frappe.throw("Organization is not linked to an ERPNext Company.")
 
         schedule_date = self.end_date or add_days(today(), 30)
+        year = str(today())[:4]
+        if not frappe.db.sql("SELECT name FROM `tabFiscal Year Company` WHERE company=%s", company):
+            fy_name = f"{year}-{company}"
+            if not frappe.db.exists("Fiscal Year", fy_name):
+                frappe.get_doc({
+                    "doctype": "Fiscal Year",
+                    "year": fy_name,
+                    "year_start_date": f"{year}-01-01",
+                    "year_end_date": f"{year}-12-31",
+                    "companies": [{"company": company}],
+                }).insert(ignore_permissions=True)
         po = frappe.get_doc({
             "doctype": "Purchase Order",
             "supplier": supplier,
