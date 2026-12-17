@@ -190,7 +190,7 @@ class TestDataIsolation(unittest.TestCase):
 
     def test_notification_templates_have_no_leaks(self):
         fixtures = json.load(open(
-            "/home/apjakal/frappe-env/frappe-bench/apps/bw_procurement/bw_procurement/fixtures/notification.json"
+            frappe.get_app_path("bw_procurement", "fixtures", "notification.json")
         ))
         forbidden = ("bid_amount", "total_amount", "quoted_amount", "winning_bidder", "bidder_name")
         for notif in fixtures:

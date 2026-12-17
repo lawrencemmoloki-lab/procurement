@@ -2,6 +2,8 @@
 
 [![CI](https://github.com)](https://github.com)
 
+[![CI](https://github.com)](https://github.com)
+
 # BW Procurement
 
 A two-sided tender platform built on Frappe and ERPNext. Organizations
