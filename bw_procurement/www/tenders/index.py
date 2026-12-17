@@ -120,7 +120,7 @@ def _populate_dropdowns(context, suspended_orgs):
     )
     context.categories = frappe.get_all(
         "Category Code",
-        fields=["name", "category_name"],
+        fields=["name", "description as category_name"],
         order_by="name asc",
         ignore_permissions=True,
     )

@@ -45,7 +45,7 @@ class Bid(Document):
         policy_name = frappe.db.get_value("Procurement Policy", {"organization": tender.organization}, "name")
         if policy_name and frappe.db.get_value("Procurement Policy", policy_name, "registration_required"):
             if (
-                not bidder.ppra_registration_number
+                not (getattr(bidder, "ppra_registration_number", None) or getattr(bidder, "ppra_registartion_number", None))
                 or not bidder.ppra_expiry_date
                 or getdate(bidder.ppra_expiry_date) <= getdate()
             ):
