@@ -72,7 +72,7 @@ def create_demo_data():
                 "doctype": "Bidder Profile",
                 "company_name": comp,
                 "registration_number": reg,
-                "ppra_registration_number": ppra,
+                "ppra_registartion_number": ppra,
                 "ppra_expiry_date": add_days(nowdate(), 240),
                 "categories": [{"category": cat_code}],
                 "users": [{"user": user_email}]

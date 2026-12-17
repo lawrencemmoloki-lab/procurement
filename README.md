@@ -1,3 +1,7 @@
+[![CI](https://github.com)](https://github.com)
+
+[![CI](https://github.com)](https://github.com)
+
 # BW Procurement
 
 A two-sided tender platform built on Frappe and ERPNext. Organizations
@@ -69,6 +73,8 @@ relying on any rule.
 
 - `docs/SCOPE.md` has the scope, roles and trust and permissions design.
 - `docs/DECISIONS.md` has dated design decisions with reasons.
+- docs/PRIVACY.md has personal/company data inventory, access controls, and retention rules.
+- docs/PERMISSION_MATRIX.md has the role-level permission audit table.
 
 ## Testing
 
