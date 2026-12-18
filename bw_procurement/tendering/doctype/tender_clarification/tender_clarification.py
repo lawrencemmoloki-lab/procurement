@@ -5,10 +5,11 @@ from bw_procurement.utils import get_bidder_for_user
 
 class TenderClarification(Document):
     def before_insert(self):
-        bidder = get_bidder_for_user(frappe.session.user)
-        if not bidder:
-            frappe.throw("Only registered bidders can submit clarifications.")
-        self.bidder = bidder
+        if not (self.bidder and frappe.session.user == "Administrator"):
+            bidder = get_bidder_for_user(frappe.session.user)
+            if not bidder:
+                frappe.throw("Only registered bidders can submit clarifications.")
+            self.bidder = bidder
 
     def validate(self):
         tender = frappe.get_doc("Tender", self.tender)
