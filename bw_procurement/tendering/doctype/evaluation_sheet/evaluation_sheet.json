@@ -11,7 +11,9 @@
   "bid",
   "evaluator",
   "result",
-  "remarks"
+  "remarks",
+  "scores",
+  "weighted_score"
  ],
  "fields": [
   {
@@ -53,13 +55,25 @@
    "fieldtype": "Small Text",
    "label": "Remarks",
    "mandatory_depends_on": "eval:doc.result==\"Non-compliant\""
+  },
+  {
+   "fieldname": "scores",
+   "fieldtype": "Table",
+   "label": "Criteria Scores",
+   "options": "Sheet Score"
+  },
+  {
+   "fieldname": "weighted_score",
+   "fieldtype": "Float",
+   "label": "Weighted Technical Score",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 12:24:05.463995",
+ "modified": "2026-12-18 14:22:28.679993",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Evaluation Sheet",

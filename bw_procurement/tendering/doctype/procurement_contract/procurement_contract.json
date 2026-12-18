@@ -19,7 +19,13 @@
   "performance_security_required",
   "status",
   "create_po",
-  "purchase_order"
+  "purchase_order",
+  "contract_type",
+  "retention_percent",
+  "advance_payment",
+  "advance_security_waived_by_ao",
+  "performance_security_amount",
+  "defects_period_days"
  ],
  "fields": [
   {
@@ -101,13 +107,46 @@
    "label": "Purchase Order",
    "options": "Purchase Order",
    "read_only": 1
+  },
+  {
+   "default": "Lump sum",
+   "fieldname": "contract_type",
+   "fieldtype": "Select",
+   "label": "Contract Type",
+   "options": "Lump sum\nTime-based\nMeasured works\nRate\nFramework\nPercentage\nCost reimbursable"
+  },
+  {
+   "fieldname": "retention_percent",
+   "fieldtype": "Float",
+   "label": "Retention (%)"
+  },
+  {
+   "fieldname": "advance_payment",
+   "fieldtype": "Currency",
+   "label": "Advance Payment"
+  },
+  {
+   "default": "0",
+   "fieldname": "advance_security_waived_by_ao",
+   "fieldtype": "Check",
+   "label": "Advance Security Waived by AO"
+  },
+  {
+   "fieldname": "performance_security_amount",
+   "fieldtype": "Currency",
+   "label": "Performance Security Amount"
+  },
+  {
+   "fieldname": "defects_period_days",
+   "fieldtype": "Int",
+   "label": "Defects Liability Period (Days)"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 16:19:17.118929",
+ "modified": "2026-12-18 14:22:30.650499",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Procurement Contract",

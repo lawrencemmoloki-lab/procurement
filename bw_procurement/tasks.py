@@ -244,3 +244,42 @@ def send_tender_subscription_alerts():
 def invalidate_tenders_cache(doc, method=None):
     from bw_procurement.www.tenders.index import clear_tenders_cache
     clear_tenders_cache()
+
+def check_overdue_payment_certificates():
+    soon = add_days(today(), 5)
+    certs = frappe.get_all(
+        "Payment Certificate",
+        filters={"docstatus": 1, "due_date": ["<=", soon]},
+        fields=["name", "contract", "due_date", "amount"],
+    )
+    officers = frappe.get_all("Has Role", filters={"role": ["in", ["Finance Officer", "Accounting Officer"]], "parenttype": "User"}, pluck="parent")
+    if not officers:
+        return
+    for c in certs:
+        subj = f"Payment Certificate Due Soon/Overdue (Reg 115): {c.name}"
+        if frappe.db.exists("Notification Log", {"subject": subj}):
+            continue
+        for u in set(officers):
+            frappe.get_doc({
+                "doctype": "Notification Log", "for_user": u, "subject": subj,
+                "type": "Alert", "document_type": "Payment Certificate", "document_name": c.name,
+            }).insert(ignore_permissions=True)
+
+def check_technical_publish_due():
+    reports = frappe.get_all(
+        "Evaluation Report",
+        filters={"docstatus": 1, "approved_by_ao": 1, "tech_publish_due": ["<=", add_days(today(), 1)]},
+        fields=["name", "tender_evaluation", "tech_publish_due"],
+    )
+    officers = frappe.get_all("Has Role", filters={"role": "Procurement Officer", "parenttype": "User"}, pluck="parent")
+    if not officers:
+        return
+    for r in reports:
+        subj = f"Technical Outcome Publication Due (Reg 55(6)): {r.name}"
+        if frappe.db.exists("Notification Log", {"subject": subj}):
+            continue
+        for u in set(officers):
+            frappe.get_doc({
+                "doctype": "Notification Log", "for_user": u, "subject": subj,
+                "type": "Alert", "document_type": "Evaluation Report", "document_name": r.name,
+            }).insert(ignore_permissions=True)

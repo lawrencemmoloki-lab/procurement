@@ -17,7 +17,17 @@
   "withdrawal_bid",
   "status",
   "submitted_on",
-  "documents"
+  "documents",
+  "technical_documents",
+  "financial_amount",
+  "fx_rate",
+  "fx_source",
+  "fx_date",
+  "bwp_amount",
+  "technical_score",
+  "financial_score",
+  "total_score",
+  "financial_returned"
  ],
  "fields": [
   {
@@ -104,13 +114,75 @@
    "fieldtype": "Table",
    "label": "Documents",
    "options": "Bid Document"
+  },
+  {
+   "fieldname": "technical_documents",
+   "fieldtype": "Table",
+   "label": "Technical Documents",
+   "options": "Bid Document"
+  },
+  {
+   "fieldname": "financial_amount",
+   "fieldtype": "Currency",
+   "label": "Financial Amount",
+   "permlevel": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "fx_rate",
+   "fieldtype": "Float",
+   "label": "BWP FX Rate"
+  },
+  {
+   "fieldname": "fx_source",
+   "fieldtype": "Data",
+   "label": "FX Rate Source"
+  },
+  {
+   "fieldname": "fx_date",
+   "fieldtype": "Date",
+   "label": "FX Rate Date"
+  },
+  {
+   "fieldname": "bwp_amount",
+   "fieldtype": "Currency",
+   "label": "Converted BWP Amount",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "technical_score",
+   "fieldtype": "Float",
+   "label": "Technical Score",
+   "read_only": 1
+  },
+  {
+   "fieldname": "financial_score",
+   "fieldtype": "Float",
+   "label": "Financial Score",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_score",
+   "fieldtype": "Float",
+   "label": "Total QCBS Score",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "financial_returned",
+   "fieldtype": "Check",
+   "label": "Financial Envelope Returned Unopened",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-17 18:31:39.791552",
+ "modified": "2026-12-18 14:22:25.330971",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Bid",
