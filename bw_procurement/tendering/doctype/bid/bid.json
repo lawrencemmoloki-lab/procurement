@@ -27,7 +27,8 @@
    "in_standard_filter": 1,
    "label": "Tender",
    "options": "Tender",
-   "reqd": 1
+   "reqd": 1,
+   "search_index": 1
   },
   {
    "fetch_from": "tender.organization",
@@ -43,7 +44,8 @@
    "label": "Bidder",
    "options": "Bidder Profile",
    "read_only": 1,
-   "reqd": 1
+   "reqd": 1,
+   "search_index": 1
   },
   {
    "fetch_from": "tender.currency",
@@ -88,7 +90,8 @@
    "label": "Status",
    "no_copy": 1,
    "options": "Submitted\nWithdrawn\nOpened\nRejected\nAwarded\nUnsuccessful",
-   "read_only": 1
+   "read_only": 1,
+   "search_index": 1
   },
   {
    "fieldname": "submitted_on",
@@ -107,7 +110,7 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 12:24:03.924629",
+ "modified": "2026-12-17 18:31:39.791552",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Bid",

@@ -11,4 +11,8 @@ def before_tests():
         frappe.get_doc({"doctype": "Item Group", "item_group_name": "All Item Groups", "is_group": 1}).insert(ignore_permissions=True)
     if not frappe.db.exists("UOM", "Nos"):
         frappe.get_doc({"doctype": "UOM", "uom_name": "Nos"}).insert(ignore_permissions=True)
+    from frappe.permissions import add_permission, update_permission_property
+    for role in ("Procurement Officer", "Evaluator", "Accounting Officer"):
+        add_permission("File", role, 0)
+        update_permission_property("File", role, 0, "read", 1)
     frappe.db.commit()

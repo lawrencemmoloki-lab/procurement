@@ -18,7 +18,9 @@
   "users",
   "ppra_status",
   "last_ppra_notice_days",
-  "notify_new_tenders"
+  "notify_new_tenders",
+  "documents",
+  "alert_subscriptions"
  ],
  "fields": [
   {
@@ -101,13 +103,25 @@
    "fieldname": "notify_new_tenders",
    "fieldtype": "Check",
    "label": "Notify New Tenders"
+  },
+  {
+   "fieldname": "documents",
+   "fieldtype": "Table",
+   "label": "Document Vault",
+   "options": "Bidder Document"
+  },
+  {
+   "fieldname": "alert_subscriptions",
+   "fieldtype": "Table",
+   "label": "Tender Alert Subscriptions",
+   "options": "Bidder Alert Subscription"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 12:24:01.785654",
+ "modified": "2026-12-17 18:31:02.356613",
  "modified_by": "Administrator",
  "module": "Procurement Masters",
  "name": "Bidder Profile",

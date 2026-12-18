@@ -38,7 +38,7 @@ class TestContractVariationAndCompliance(IntegrationTestCase):
             "doctype": "Bidder Profile",
             "company_name": f"Valid Bidder {self.suffix}",
             "registration_number": f"REG-V-{self.suffix}",
-            "ppra_registration_number": f"PPRA-V-{self.suffix}",
+            "ppra_registartion_number": f"PPRA-V-{self.suffix}",
             "ppra_expiry_date": add_days(nowdate(), 365),
             "categories": [{"category": self.category.name}]
         }).insert(ignore_permissions=True)
@@ -126,7 +126,7 @@ class TestContractVariationAndCompliance(IntegrationTestCase):
             "doctype": "Bidder Profile",
             "company_name": f"Expired Co {self.suffix}",
             "registration_number": f"REG-{self.suffix}",
-            "ppra_registration_number": f"PPRA-{self.suffix}",
+            "ppra_registartion_number": f"PPRA-{self.suffix}",
             "ppra_expiry_date": add_days(nowdate(), -5),
             "categories": [{"category": self.category.name}]
         }).insert(ignore_permissions=True)

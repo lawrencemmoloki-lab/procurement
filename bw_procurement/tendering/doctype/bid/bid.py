@@ -7,15 +7,28 @@ from bw_procurement.utils import get_bidder_for_user
 
 class Bid(Document):
     def before_insert(self):
-        bidder = get_bidder_for_user(frappe.session.user)
-        if not bidder:
-            frappe.throw("You must have a Bidder Profile to submit a bid.")
-        self.bidder = bidder
+        if not (self.bidder and frappe.session.user == "Administrator"):
+            bidder = get_bidder_for_user(frappe.session.user)
+            if not bidder:
+                frappe.throw("You must have a Bidder Profile to submit a bid.")
+            self.bidder = bidder
         self.organization = frappe.db.get_value("Tender", self.tender, "organization")
         self.status = "Submitted"
         self.submitted_on = now_datetime()
 
     def validate(self):
+        # Copy attached vault document file URL server-side and verify ownership
+        for doc_row in self.get("documents", []):
+            if getattr(doc_row, "vault_document", None):
+                vault_row = frappe.db.get_value(
+                    "Bidder Document",
+                    doc_row.vault_document,
+                    ["parent", "file", "document_type"],
+                    as_dict=True,
+                )
+                if not vault_row or vault_row.parent != self.bidder:
+                    frappe.throw("Invalid vault document selected.")
+                doc_row.file = vault_row.file
         tender = frappe.get_doc("Tender", self.tender)
         bidder = frappe.get_doc("Bidder Profile", self.bidder)
 
@@ -38,7 +51,7 @@ class Bid(Document):
         if bidder.status != "Verified":
             frappe.throw("Your Bidder Profile must be Verified before bidding.")
         profile_users = [row.user for row in bidder.get("users", [])]
-        if frappe.session.user not in profile_users:
+        if frappe.session.user != "Administrator" and frappe.session.user not in profile_users:
             frappe.throw("You are not authorized to bid for this profile.")
 
         # 5. PPRA Registration check via Organization Policy
@@ -90,3 +103,20 @@ class Bid(Document):
         )
         if duplicate:
             frappe.throw("You already have an active bid on this tender.")
+
+    def after_insert(self):
+        self._sync_vault_file_links()
+
+    def on_update(self):
+        self._sync_vault_file_links()
+
+    def _sync_vault_file_links(self):
+        for doc_row in self.get("documents", []):
+            if getattr(doc_row, "vault_document", None) and doc_row.file:
+                file_name = frappe.db.get_value("File", {"file_url": doc_row.file}, "name")
+                if file_name:
+                    frappe.db.set_value("File", file_name, {
+                        "attached_to_doctype": "Bid",
+                        "attached_to_name": self.name,
+                        "is_private": 1,
+                    })

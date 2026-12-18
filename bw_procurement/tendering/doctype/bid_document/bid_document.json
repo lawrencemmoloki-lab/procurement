@@ -8,7 +8,8 @@
  "engine": "InnoDB",
  "field_order": [
   "document_type",
-  "file"
+  "file",
+  "vault_document"
  ],
  "fields": [
   {
@@ -24,6 +25,13 @@
    "fieldtype": "Attach",
    "label": "File",
    "reqd": 1
+  },
+  {
+   "fieldname": "vault_document",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Attach from Vault",
+   "options": "Bidder Document"
   }
  ],
  "grid_page_length": 50,
@@ -31,7 +39,7 @@
  "istable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-03 09:27:56.383734",
+ "modified": "2026-12-17 18:30:12.385569",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Bid Document",

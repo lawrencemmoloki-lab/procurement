@@ -25,7 +25,8 @@
    "in_list_view": 1,
    "label": "Tender",
    "options": "Tender",
-   "reqd": 1
+   "reqd": 1,
+   "search_index": 1
   },
   {
    "fieldname": "bid",
@@ -81,7 +82,7 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 16:19:23.287069",
+ "modified": "2026-12-17 18:31:41.340875",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Complaint",

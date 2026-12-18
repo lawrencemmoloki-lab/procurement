@@ -53,3 +53,44 @@ def bid_has_permission(doc, user=None, ptype=None, **kwargs):
         }).insert(ignore_permissions=True)
 
     return True
+
+
+def file_has_permission(doc, user=None, ptype=None, **kwargs):
+    user = user or frappe.session.user
+    if user == "Administrator" or "System Manager" in frappe.get_roles(user):
+        return True
+
+    # Check if this file belongs to a Bidder Document vault row
+    vault_rows = frappe.get_all(
+        "Bidder Document",
+        filters={"file": doc.file_url, "parenttype": "Bidder Profile"},
+        fields=["name", "parent"],
+        ignore_permissions=True,
+    )
+    if not vault_rows:
+        return None  # Fall back to standard Frappe File permissions
+
+    owning_bidders = {r.parent for r in vault_rows}
+    user_bidder = frappe.db.get_value(
+        "Bidder User", {"user": user, "parenttype": "Bidder Profile"}, "parent"
+    )
+    if user_bidder and user_bidder in owning_bidders:
+        return True
+
+    # Organization staff may view ONLY if attached to a Bid after a submitted Bid Opening exists
+    vault_names = [r.name for r in vault_rows]
+    attached_bids = frappe.get_all(
+        "Bid Document",
+        filters={"vault_document": ["in", vault_names], "parenttype": "Bid"},
+        pluck="parent",
+        ignore_permissions=True,
+    )
+    if not attached_bids:
+        return False
+
+    for bid_name in set(attached_bids):
+        bid_doc = frappe.get_doc("Bid", bid_name)
+        if bid_has_permission(bid_doc, user=user, ptype="read"):
+            return True
+
+    return False

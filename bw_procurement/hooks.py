@@ -36,7 +36,8 @@ permission_query_conditions = {
     "Bid": "bw_procurement.permissions.bid_query_conditions"
 }
 has_permission = {
-    "Bid": "bw_procurement.permissions.bid_has_permission"
+    "Bid": "bw_procurement.permissions.bid_has_permission",
+    "File": "bw_procurement.permissions.file_has_permission"
 }
 
 
@@ -46,7 +47,9 @@ scheduler_events = {
     ],
     "daily": [
         "bw_procurement.tasks.check_ready_for_contract",
-        "bw_procurement.tasks.check_overdue_complaints"
+        "bw_procurement.tasks.check_overdue_complaints",
+        "bw_procurement.tasks.check_vault_document_expiry",
+        "bw_procurement.tasks.send_tender_subscription_alerts"
     ]
 }
 
@@ -325,3 +328,13 @@ scheduler_events = {
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+doc_events = {
+    "Tender": {
+        "on_update": "bw_procurement.tasks.invalidate_tenders_cache",
+        "on_trash": "bw_procurement.tasks.invalidate_tenders_cache",
+    },
+    "Organization": {
+        "on_update": "bw_procurement.tasks.invalidate_tenders_cache",
+    },
+}

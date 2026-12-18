@@ -43,7 +43,8 @@
    "in_standard_filter": 1,
    "label": "Organization",
    "options": "Organization",
-   "reqd": 1
+   "reqd": 1,
+   "search_index": 1
   },
   {
    "default": "Supplies",
@@ -64,7 +65,8 @@
    "fieldtype": "Select",
    "label": "Visibility",
    "options": "Public\nInvite only",
-   "reqd": 1
+   "reqd": 1,
+   "search_index": 1
   },
   {
    "fieldname": "description",
@@ -77,7 +79,8 @@
    "fieldtype": "Datetime",
    "in_list_view": 1,
    "label": "Closing Datetime",
-   "reqd": 1
+   "reqd": 1,
+   "search_index": 1
   },
   {
    "fieldname": "bid_validity_days",
@@ -100,7 +103,8 @@
    "label": "Status",
    "no_copy": 1,
    "options": "Draft\nPublished\nClosed\nAwarded\nCancelled\nUnder Complaint",
-   "read_only": 1
+   "read_only": 1,
+   "search_index": 1
   },
   {
    "fieldname": "published_on",
@@ -172,7 +176,7 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 12:24:02.899055",
+ "modified": "2026-12-17 18:31:38.091697",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Tender",
