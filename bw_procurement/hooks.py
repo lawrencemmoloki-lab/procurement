@@ -49,7 +49,9 @@ scheduler_events = {
         "bw_procurement.tasks.check_ready_for_contract",
         "bw_procurement.tasks.check_overdue_complaints",
         "bw_procurement.tasks.check_vault_document_expiry",
-        "bw_procurement.tasks.send_tender_subscription_alerts"
+        "bw_procurement.tasks.send_tender_subscription_alerts",
+        "bw_procurement.tasks.check_overdue_payment_certificates",
+        "bw_procurement.tasks.check_technical_publish_due"
     ]
 }
 
@@ -333,6 +335,9 @@ doc_events = {
     "Tender": {
         "on_update": "bw_procurement.tasks.invalidate_tenders_cache",
         "on_trash": "bw_procurement.tasks.invalidate_tenders_cache",
+    },
+    "Version": {
+        "before_insert": "bw_procurement.permissions.mask_unopened_bid_version",
     },
     "Organization": {
         "on_update": "bw_procurement.tasks.invalidate_tenders_cache",

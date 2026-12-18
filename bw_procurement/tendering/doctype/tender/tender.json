@@ -27,7 +27,13 @@
   "is_sensitive",
   "pre_bid_meeting_on",
   "pre_bid_minutes",
-  "publish_shortlist"
+  "publish_shortlist",
+  "submission_method",
+  "evaluation_method",
+  "min_technical_score",
+  "cost_weight",
+  "technical_weight",
+  "criteria"
  ],
  "fields": [
   {
@@ -170,13 +176,50 @@
    "fieldname": "publish_shortlist",
    "fieldtype": "Check",
    "label": "Publish Shortlist"
+  },
+  {
+   "default": "Single envelope",
+   "fieldname": "submission_method",
+   "fieldtype": "Select",
+   "label": "Submission Method",
+   "options": "Single envelope\nDual envelope"
+  },
+  {
+   "default": "Least cost",
+   "fieldname": "evaluation_method",
+   "fieldtype": "Select",
+   "label": "Evaluation Method",
+   "options": "Least cost\nQuality and cost based\nQuality based"
+  },
+  {
+   "fieldname": "min_technical_score",
+   "fieldtype": "Float",
+   "label": "Minimum Technical Score",
+   "mandatory_depends_on": "eval:doc.evaluation_method != 'Least cost'"
+  },
+  {
+   "fieldname": "cost_weight",
+   "fieldtype": "Float",
+   "label": "Cost Weight (%)"
+  },
+  {
+   "fieldname": "technical_weight",
+   "fieldtype": "Float",
+   "label": "Technical Weight (%)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "criteria",
+   "fieldtype": "Table",
+   "label": "Evaluation Criteria",
+   "options": "Tender Criterion"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-17 18:31:38.091697",
+ "modified": "2026-12-18 14:22:23.183844",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Tender",

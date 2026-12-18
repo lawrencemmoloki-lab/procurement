@@ -12,7 +12,8 @@
   "opened_by",
   "witness",
   "bids",
-  "amended_from"
+  "amended_from",
+  "stage"
  ],
  "fields": [
   {
@@ -60,6 +61,14 @@
    "label": "Bids",
    "options": "Bid Opening Entry",
    "read_only": 1
+  },
+  {
+   "default": "Single",
+   "fieldname": "stage",
+   "fieldtype": "Select",
+   "label": "Opening Stage",
+   "options": "Single\nTechnical\nFinancial",
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
@@ -67,7 +76,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 12:24:04.747557",
+ "modified": "2026-12-18 14:22:27.236011",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Bid Opening",

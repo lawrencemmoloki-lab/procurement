@@ -39,6 +39,10 @@ class ProcurementContract(Document):
             if getdate(self.signed_on) > add_days(getdate(award.cooling_off_end), 21):
                 frappe.msgprint("Warning: Contract signed more than 21 days after cooling-off ended (Reg 68(3)).")
 
+        if (self.get("advance_payment") or 0) > 0 and not self.get("advance_security_waived_by_ao"):
+            if not (self.get("performance_security_amount") or 0):
+                frappe.throw("Advance payment requires security unless waived by the Accounting Officer (Reg 110).")
+
     @frappe.whitelist()
     @rate_limit(limit=10, seconds=60)
     def create_purchase_order(self):

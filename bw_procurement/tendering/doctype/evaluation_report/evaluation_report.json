@@ -12,7 +12,11 @@
   "results",
   "recommended_bid",
   "notes",
-  "amended_from"
+  "amended_from",
+  "approved_by_ao",
+  "ao_approved_on",
+  "tech_publish_due",
+  "financial_opening_date"
  ],
  "fields": [
   {
@@ -55,6 +59,30 @@
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "approved_by_ao",
+   "fieldtype": "Check",
+   "label": "Approved by Accounting Officer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ao_approved_on",
+   "fieldtype": "Datetime",
+   "label": "AO Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tech_publish_due",
+   "fieldtype": "Date",
+   "label": "Technical Outcome Publish Due",
+   "read_only": 1
+  },
+  {
+   "fieldname": "financial_opening_date",
+   "fieldtype": "Date",
+   "label": "Financial Opening Date"
   }
  ],
  "grid_page_length": 50,
@@ -62,7 +90,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 12:24:06.245301",
+ "modified": "2026-12-18 14:22:29.702480",
  "modified_by": "Administrator",
  "module": "Tendering",
  "name": "Evaluation Report",

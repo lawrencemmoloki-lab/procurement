@@ -1,0 +1,188 @@
+[1mdiff --git a/bw_procurement/tendering/doctype/bid/bid.py b/bw_procurement/tendering/doctype/bid/bid.py[m
+[1mindex 96f7564..740b5df 100644[m
+[1m--- a/bw_procurement/tendering/doctype/bid/bid.py[m
+[1m+++ b/bw_procurement/tendering/doctype/bid/bid.py[m
+[36m@@ -1,11 +1,29 @@[m
+ import frappe[m
+ from frappe.model.document import Document[m
+[31m-from frappe.utils import getdate, now_datetime[m
+[32m+[m[32mfrom frappe.utils import flt, getdate, now_datetime[m
+ [m
+ from bw_procurement.utils import get_bidder_for_user[m
+ [m
+ [m
+[32m+[m[32mdef is_financial_seal_open(tender_name, bid_owner=None, user=None):[m
+[32m+[m[32m    user = user or frappe.session.user[m
+[32m+[m[32m    if user == "Administrator":[m
+[32m+[m[32m        return True[m
+[32m+[m[32m    if bid_owner and bid_owner == user:[m
+[32m+[m[32m        return True[m
+[32m+[m[32m    sub_method = frappe.db.get_value("Tender", tender_name, "submission_method") or "Single envelope"[m
+[32m+[m[32m    if sub_method == "Dual envelope":[m
+[32m+[m[32m        return bool(frappe.db.exists("Bid Opening", {"tender": tender_name, "stage": "Financial", "docstatus": 1}))[m
+[32m+[m[32m    return bool(frappe.db.exists("Bid Opening", {"tender": tender_name, "docstatus": 1}))[m
+[32m+[m
+[32m+[m
+ class Bid(Document):[m
+[32m+[m[32m    def onload(self):[m
+[32m+[m[32m        if not is_financial_seal_open(self.tender, self.owner):[m
+[32m+[m[32m            for field in ("bid_amount", "financial_amount", "bwp_amount", "financial_score", "total_score"):[m
+[32m+[m[32m                if self.meta.has_field(field):[m
+[32m+[m[32m                    self.set(field, None)[m
+[32m+[m
+     def before_insert(self):[m
+         if not (self.bidder and frappe.session.user == "Administrator"):[m
+             bidder = get_bidder_for_user(frappe.session.user)[m
+[36m@@ -17,20 +35,39 @@[m [mclass Bid(Document):[m
+         self.submitted_on = now_datetime()[m
+ [m
+     def validate(self):[m
+[31m-        # Copy attached vault document file URL server-side and verify ownership[m
+[31m-        for doc_row in self.get("documents", []):[m
+[31m-            if getattr(doc_row, "vault_document", None):[m
+[31m-                vault_row = frappe.db.get_value([m
+[31m-                    "Bidder Document",[m
+[31m-                    doc_row.vault_document,[m
+[31m-                    ["parent", "file", "document_type"],[m
+[31m-                    as_dict=True,[m
+[31m-                )[m
+[31m-                if not vault_row or vault_row.parent != self.bidder:[m
+[31m-                    frappe.throw("Invalid vault document selected.")[m
+[31m-                doc_row.file = vault_row.file[m
+[32m+[m[32m        for collection in ("documents", "technical_documents"):[m
+[32m+[m[32m            for doc_row in self.get(collection, []):[m
+[32m+[m[32m                if getattr(doc_row, "vault_document", None):[m
+[32m+[m[32m                    vault_row = frappe.db.get_value([m
+[32m+[m[32m                        "Bidder Document",[m
+[32m+[m[32m                        doc_row.vault_document,[m
+[32m+[m[32m                        ["parent", "file", "document_type"],[m
+[32m+[m[32m                        as_dict=True,[m
+[32m+[m[32m                    )[m
+[32m+[m[32m                    if not vault_row or vault_row.parent != self.bidder:[m
+[32m+[m[32m                        frappe.throw("Invalid vault document selected.")[m
+[32m+[m[32m                    doc_row.file = vault_row.file[m
+[32m+[m
+         tender = frappe.get_doc("Tender", self.tender)[m
+         bidder = frappe.get_doc("Bidder Profile", self.bidder)[m
+[32m+[m[32m        sub_method = tender.get("submission_method") or "Single envelope"[m
+[32m+[m
+[32m+[m[32m        # Synchronize financial_amount <-> bid_amount and compute converted BWP amount[m
+[32m+[m[32m        if sub_method == "Dual envelope":[m
+[32m+[m[32m            if flt(self.get("financial_amount")) > 0 and not flt(self.get("bid_amount")):[m
+[32m+[m[32m                self.bid_amount = self.financial_amount[m
+[32m+[m[32m            elif flt(self.get("bid_amount")) > 0 and not flt(self.get("financial_amount")):[m
+[32m+[m[32m                self.financial_amount = self.bid_amount[m
+[32m+[m[32m            if flt(self.get("financial_amount")) <= 0 and not self.get("withdrawal_bid"):[m
+[32m+[m[32m                frappe.throw("Financial envelope amount is required for Dual envelope tenders (Reg 49).")[m
+[32m+[m[32m        else:[m
+[32m+[m[32m            if flt(self.get("bid_amount")) > 0 and not flt(self.get("financial_amount")):[m
+[32m+[m[32m                self.financial_amount = self.bid_amount[m
+[32m+[m
+[32m+[m[32m        rate = flt(self.get("fx_rate")) or 1.0[m
+[32m+[m[32m        self.fx_rate = rate[m
+[32m+[m
+[32m+[m[32m        self.bwp_amount = round(flt(self.bid_amount) * rate, 2)[m
+ [m
+         # 1. Block edits after closing[m
+         if now_datetime() >= tender.closing_datetime:[m
+[36m@@ -47,6 +84,14 @@[m [mclass Bid(Document):[m
+         if tender.status != "Published":[m
+             frappe.throw("Bids can only be submitted on Published tenders.")[m
+ [m
+[32m+[m[32m        if tender.visibility == "Invite Only":[m
+[32m+[m[32m            accepted = any([m
+[32m+[m[32m                row.bidder == self.bidder and row.response == "Accepted"[m
+[32m+[m[32m                for row in tender.get("invited_bidders", [])[m
+[32m+[m[32m            )[m
+[32m+[m[32m            if not accepted:[m
+[32m+[m[32m                frappe.throw("This tender is Invite Only and requires an accepted invitation.")[m
+[32m+[m
+         # 4. Bidder verification & ownership[m
+         if bidder.status != "Verified":[m
+             frappe.throw("Your Bidder Profile must be Verified before bidding.")[m
+[36m@@ -57,8 +102,9 @@[m [mclass Bid(Document):[m
+         # 5. PPRA Registration check via Organization Policy[m
+         policy_name = frappe.db.get_value("Procurement Policy", {"organization": tender.organization}, "name")[m
+         if policy_name and frappe.db.get_value("Procurement Policy", policy_name, "registration_required"):[m
+[32m+[m[32m            reg_no = getattr(bidder, "ppra_registration_number", None) or getattr(bidder, "ppra_registartion_number", None)[m
+             if ([m
+[31m-                not (getattr(bidder, "ppra_registration_number", None) or getattr(bidder, "ppra_registartion_number", None))[m
+[32m+[m[32m                not reg_no[m
+                 or not bidder.ppra_expiry_date[m
+                 or getdate(bidder.ppra_expiry_date) <= getdate()[m
+             ):[m
+[36m@@ -68,41 +114,17 @@[m [mclass Bid(Document):[m
+         tender_cats = {row.category for row in tender.get("categories", [])}[m
+         bidder_cats = {row.category for row in bidder.get("categories", [])}[m
+         if tender_cats and not tender_cats.intersection(bidder_cats):[m
+[31m-            frappe.throw("Your registered categories do not match this tender.")[m
+[31m-[m
+[31m-        # 7. Invite-only & acceptance check[m
+[31m-        if tender.visibility == "Invite only":[m
+[31m-            invited = {row.bidder for row in tender.get("invited_bidders", [])}[m
+[31m-            if self.bidder not in invited:[m
+[31m-                frappe.throw("This tender is invite-only.")[m
+[31m-[m
+[31m-            accepted = frappe.db.exists([m
+[31m-                "Tender Invitee",[m
+[31m-                {[m
+[31m-                    "parent": self.tender,[m
+[31m-                    "bidder": self.bidder,[m
+[31m-                    "response": "Accepted",[m
+[31m-                },[m
+[31m-            )[m
+[31m-            if not accepted:[m
+[31m-                frappe.throw("You must accept the tender invitation before submitting a bid on an invite-only tender.")[m
+[31m-[m
+[31m-        # 8. Validity days check (Reg 46)[m
+[31m-        if tender.get("bid_validity_days") and (self.validity_days or 0) < tender.bid_validity_days:[m
+[31m-            frappe.throw(f"Bid validity must be at least {tender.bid_validity_days} days.")[m
+[31m-[m
+[31m-        # 9. Duplicate active bid check[m
+[31m-        duplicate = frappe.db.exists([m
+[31m-            "Bid",[m
+[31m-            {[m
+[31m-                "tender": self.tender,[m
+[31m-                "bidder": self.bidder,[m
+[31m-                "status": ["in", ["Submitted", "Opened"]],[m
+[31m-                "name": ["!=", self.name],[m
+[31m-            },[m
+[31m-        )[m
+[32m+[m[32m            frappe.throw("Your Bidder Profile is not registered for any category required by this tender.")[m
+[32m+[m
+[32m+[m[32m        # 7. Duplicate active bid check[m
+[32m+[m[32m        duplicate = frappe.db.exists("Bid", {[m
+[32m+[m[32m            "tender": self.tender,[m
+[32m+[m[32m            "bidder": self.bidder,[m
+[32m+[m[32m            "status": ["!=", "Withdrawn"],[m
+[32m+[m[32m            "name": ["!=", self.name],[m
+[32m+[m[32m        })[m
+         if duplicate:[m
+[31m-            frappe.throw("You already have an active bid on this tender.")[m
+[32m+[m[32m            frappe.throw("You already have an active bid on this tender. Withdraw it before submitting another.")[m
+ [m
+     def after_insert(self):[m
+         self._sync_vault_file_links()[m
+[36m@@ -111,12 +133,13 @@[m [mclass Bid(Document):[m
+         self._sync_vault_file_links()[m
+ [m
+     def _sync_vault_file_links(self):[m
+[31m-        for doc_row in self.get("documents", []):[m
+[31m-            if getattr(doc_row, "vault_document", None) and doc_row.file:[m
+[31m-                file_name = frappe.db.get_value("File", {"file_url": doc_row.file}, "name")[m
+[31m-                if file_name:[m
+[31m-                    frappe.db.set_value("File", file_name, {[m
+[31m-                        "attached_to_doctype": "Bid",[m
+[31m-                        "attached_to_name": self.name,[m
+[31m-                        "is_private": 1,[m
+[31m-                    })[m
+[32m+[m[32m        for collection in ("documents", "technical_documents"):[m
+[32m+[m[32m            for doc_row in self.get(collection, []):[m
+[32m+[m[32m                if getattr(doc_row, "vault_document", None) and doc_row.file:[m
+[32m+[m[32m                    file_name = frappe.db.get_value("File", {"file_url": doc_row.file}, "name")[m
+[32m+[m[32m                    if file_name:[m
+[32m+[m[32m                        frappe.db.set_value("File", file_name, {[m
+[32m+[m[32m                            "attached_to_doctype": "Bid",[m
+[32m+[m[32m                            "attached_to_name": self.name,[m
+[32m+[m[32m                            "is_private": 1,[m
+[32m+[m[32m                        })[m
